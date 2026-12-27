@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Editorial Job Screening Studio — 20 Roles</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Editorial Typography: Playfair Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Inter", "system-ui", "sans-serif"],
+            serif: ["Playfair Display", "Georgia", "serif"],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #f8f6f1;
+      color: #1c1917;
+      font-family: "Inter", system-ui, sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#F8F6F1] text-stone-900 selection:bg-amber-200/70">
+  <!-- Sticky Editorial Header -->
+  <header class="sticky top-0 z-30 bg-[#F8F6F1]/95 backdrop-blur-md border-b border-stone-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
+      <div class="space-y-1">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-2xl bg-stone-900 text-amber-300 shadow-sm">
+            <!-- Sparkles SVG -->
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z" />
+            </svg>
+          </span>
+          <h1 class="text-xl sm:text-2xl font-serif font-semibold tracking-tight text-stone-900">
+            Editorial Job Screening Studio
+          </h1>
+          <span class="text-[11px] font-semibold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-amber-100/90 text-amber-950 border border-amber-300/70">
+            20 JDs • Quote-Level Triage
+          </span>
+        </div>
+        <p class="text-xs sm:text-sm text-stone-600">
+          Mark individual verbatim JD quotes Green or Red, rank shortlisted roles, and share your exact state via URL.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Navigation Tabs -->
+        <div id="nav-tabs" class="inline-flex rounded-xl bg-stone-200/75 p-1 border border-stone-300/60"></div>
+
+        <!-- Share State Button -->
+        <button
+          id="btn-share"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white text-stone-800 border border-stone-300/80 hover:bg-stone-100 transition cursor-pointer"
+          title="Encode your current Green/Red tags into the page URL and copy it"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 100 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186l9.566-5.314m-9.566 7.5l9.566 5.314m0 0a2.25 2.25 0 103.935 2.186 2.25 2.25 0 00-3.935-2.186zm0-12.814a2.25 2.25 0 103.933-2.185 2.25 2.25 0 00-3.933 2.185z" />
+          </svg>
+          <span id="share-label">Share State</span>
+        </button>
+
+        <!-- Export CSV Button -->
+        <button
+          id="btn-export"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-stone-900 text-[#F8F6F1] hover:bg-stone-800 shadow-sm transition cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+          </svg>
+          Export CSV
+        </button>
+
+        <!-- Reset Button -->
+        <button
+          id="btn-reset"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white text-stone-600 border border-stone-300/80 hover:bg-stone-100 transition cursor-pointer"
+          title="Reset all Green/Red tags, quote highlights, and ranks"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+          </svg>
+          <span id="reset-label" class="hidden sm:inline">Reset</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Banner for Share / Reset Feedback -->
+  <div id="toast-bar" class="hidden fixed bottom-5 right-5 z-50 bg-stone-900 text-[#F8F6F1] px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-medium border border-stone-700"></div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+    <!-- KPI Strip -->
+    <section id="kpi-strip" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></section>
+
+    <!-- Persistent Filter Bar (Visible on Explore Tab) -->
+    <section id="filter-bar" class="bg-white rounded-2xl border border-stone-200/90 p-4 sm:p-5 space-y-4 shadow-[0_2px_8px_rgba(28,25,23,0.03)]">
+      <div class="flex flex-col lg:flex-row lg:items-center gap-3 justify-between">
+        <!-- Search Box (Stays mounted so typing never loses focus) -->
+        <div class="relative flex-1 max-w-xl">
+          <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+          </svg>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Search companies, roles, tracks, or exact JD quotes (e.g. Claude, SOW, Figma, travel)..."
+            class="w-full pl-10 pr-4 py-2 rounded-xl border border-stone-200 bg-[#FAF8F5] text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-300/70 focus:bg-white transition"
+          />
+        </div>
+
+        <!-- Lens + Sort -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-medium text-stone-500">Lens:</span>
+          <div id="lens-buttons" class="inline-flex flex-wrap gap-1.5"></div>
+          <select
+            id="sort-select"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-stone-200 bg-white text-stone-800"
+            aria-label="Sort roles"
+          >
+            <option value="rank">Sort: Rank (then Fit)</option>
+            <option value="fit">Sort: Fit Score</option>
+            <option value="quotes">Sort: Net Green Quotes</option>
+            <option value="comp">Sort: Compensation</option>
+            <option value="company">Sort: Company A–Z</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Domain Pills -->
+      <div id="domain-pills" class="flex flex-wrap items-center gap-1.5 pt-1"></div>
+
+      <!-- Stage, Work Mode, Verdict, Bay Area -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+        <label class="text-xs text-stone-600 space-y-1">
+          <span class="font-semibold uppercase tracking-wider text-[10px] text-stone-500 block">Company Stage</span>
+          <select id="stage-select" class="w-full px-3 py-2 rounded-xl border border-stone-200 bg-[#FAF8F5] text-sm text-stone-800"></select>
+        </label>
+
+        <label class="text-xs text-stone-600 space-y-1">
+          <span class="font-semibold uppercase tracking-wider text-[10px] text-stone-500 block">Work Mode</span>
+          <select id="mode-select" class="w-full px-3 py-2 rounded-xl border border-stone-200 bg-[#FAF8F5] text-sm text-stone-800"></select>
+        </label>
+
+        <label class="text-xs text-stone-600 space-y-1">
+          <span class="font-semibold uppercase tracking-wider text-[10px] text-stone-500 block">Per-JD Verdict</span>
+          <select id="status-select" class="w-full px-3 py-2 rounded-xl border border-stone-200 bg-[#FAF8F5] text-sm text-stone-800"></select>
+        </label>
+
+        <div class="flex items-end gap-2">
+          <button
+            id="btn-bay-area"
+            type="button"
+            class="flex-1 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer"
+          >
+            Bay Area Only
+          </button>
+          <button
+            id="btn-clear-filters"
+            type="button"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition cursor-pointer"
+          >
+            Clear
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dynamic View Container (Explore / Ranked JDs / Quote Bank) -->
+    <section id="view-root" class="space-y-4"></section>
+  </main>
+
+  <!-- Slide-over Drawer Container -->
+  <div id="drawer-root"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "editorial_job_screening_html_v1";
+
+      const DOMAINS = [
+        "All",
+        "Robotics & Physical AI",
+        "Forward-Deployed AI",
+        "Brand & Creative Marketing",
+        "Enterprise / GTM Ops",
+        "Workplace & Hospitality Ops",
+      ];
+
+      const STAGE_BUCKETS = [
+        "All",
+        "Startup/Early",
+        "Scale-up",
+        "Unicorn",
+        "Consulting",
+        "Big Tech/Public",
+        "Private Enterprise",
+        "Arts/Nonprofit",
+      ];
+
+      const WORK_MODES = ["All", "On-site", "Hybrid", "Remote", "Flexible"];
+      const STATUS_OPTIONS = ["All", "Unlabeled", "Green", "Red"];
+
+      const DOMAIN_STYLES = {
+        "Robotics & Physical AI": "bg-indigo-50/90 text-indigo-800 border-indigo-200/80",
+        "Forward-Deployed AI": "bg-sky-50/90 text-sky-800 border-sky-200/80",
+        "Brand & Creative Marketing": "bg-amber-50/90 text-amber-900 border-amber-200/80",
+        "Enterprise / GTM Ops": "bg-violet-50/90 text-violet-800 border-violet-200/80",
+        "Workplace & Hospitality Ops": "bg-teal-50/90 text-teal-800 border-teal-200/80",
+      };
+
+      const INITIAL_ROLES = [
+        {
+          id: "JD-01",
+          company: "Dyna Robotics",
+          role: "Business Operations & Strategy Associate",
+          domain: "Robotics & Physical AI",
+          stage: "Startup / Scale-up",
+          stageBucket: "Scale-up",
+          workMode: "On-site",
+          location: "Redwood City, CA",
+          isBayArea: true,
+          comp: "Not listed",
+          compMid: null,
+          track: "BizOps & Strategy",
+          highlights: [
+            "Lead day-to-day business operations and spearhead strategic projects that do not yet have a permanent home.",
+            "Identify operational bottlenecks and step in to unblock teams, ensuring cross-functional alignment between engineering, product, and sales.",
+            "Support customer deployments (including occasional site visits) and manage relationships with vendors and external partners.",
+            "Handle a diverse mix of analytical tasks, contract reviews, and resource planning to support executive decision-making.",
+            "2+ years of experience in Investment Banking (required), ideally followed by 2+ years in BizOps, Chief of Staff, or a similar high-growth startup role (preferred).",
+            "thrives in the “gray area” by stepping in wherever needed",
+          ],
+        },
+        {
+          id: "JD-02",
+          company: "Simple AI",
+          role: "Deployment Strategist",
+          domain: "Forward-Deployed AI",
+          stage: "Startup / Scale-up",
+          stageBucket: "Scale-up",
+          workMode: "On-site",
+          location: "San Francisco, CA",
+          isBayArea: true,
+          comp: "$140K–$220K + equity",
+          compMid: 180,
+          track: "Forward-Deployed / GTM",
+          highlights: [
+            "own the business side of Simple's most important customer deployments.",
+            "lead customers from discovery through launch, adoption, and expansion.",
+            "help build Simple's deployment playbook from the ground up.",
+            "work alongside Account Executives, Forward Deployed Engineers, and Engineering to turn complex enterprise workflows into production voice AI agents",
+            "Previous experience with prompt engineering or working with AI/LLM-based platforms.",
+            "unable to provide employment visa sponsorship for this role.",
+          ],
+        },
+        {
+          id: "JD-03",
+          company: "Rogo",
+          role: "Forward Deployed, Corporate Development",
+          domain: "Forward-Deployed AI",
+          stage: "Startup / Scale-up",
+          stageBucket: "Scale-up",
+          workMode: "On-site",
+          location: "NYC or SF",
+          isBayArea: true,
+          comp: "$100K–$200K + equity/bonus",
+          compMid: 150,
+          track: "Corp Dev & FD Advisory",
+          highlights: [
+            "lead full-cycle client engagements, building consultative relationships and tailoring demos that resonate with investors and deal teams.",
+            'drive the "financial win" by translating Rogo\'s capabilities into real impact across banking and investing use cases.',
+            'Act as the "Voice of the Customer,"',
+            "3+ years of experience in corporate development, corporate strategy, and/or business development at a large-scale corporation",
+            "exposure to M&A, partnerships, or strategic investments.",
+            "Partner with the marketing team to develop content that will resonate with bankers/investors",
+          ],
+        },
+        {
+          id: "JD-04",
+          company: "Applied Intuition",
+          role: "People Program Specialist",
+          domain: "Robotics & Physical AI",
+          stage: "Unicorn / Late-Stage",
+          stageBucket: "Unicorn",
+          workMode: "On-site",
+          location: "Sunnyvale, CA (5 days)",
+          isBayArea: true,
+          comp: "$95K–$110K",
+          compMid: 102.5,
+          track: "People Ops & Programs",
+          highlights: [
+            "Support People programs and special projects.",
+            "Maintain project plans, track timelines and deliverables, coordinate meetings, document decisions, and follow up on action items",
+            "Coordinate across teams.",
+            "Help identify inefficiencies, document workflows, organize information, and implement changes",
+            "Assist the Chief People Officer and People leadership with project coordination",
+            "1-3 year of relevant experience in human resources, operations, or related space",
+          ],
+        },
+        {
+          id: "JD-05",
+          company: "Applied Intuition",
+          role: "Global Account Manager - NA Automotive",
+          domain: "Robotics & Physical AI",
+          stage: "Unicorn / Late-Stage",
+          stageBucket: "Unicorn",
+          workMode: "On-site",
+          location: "Ann Arbor, MI (5 days)",
+          isBayArea: false,
+          comp: "$136.2K–$166.4K + equity/bonus",
+          compMid: 151.3,
+          track: "Enterprise Sales / AM",
+          highlights: [
+            "manage a portfolio of customer accounts and contribute to some of our largest strategic engagements",
+            "drive commercial activity from opportunity through signed agreement",
+            "Identify opportunities to expand existing engagements and grow account revenue over time",
+            "Build and maintain trusted relationships with customer stakeholders across executive leadership, engineering, program management, and purchasing",
+            "3–8 years of sales experience",
+            "includes significant time on site with customers.",
+          ],
+        },
+        {
+          id: "JD-06",
+          company: "Codual",
+          role: "Product Marketing & Growth (Internship)",
+          domain: "Brand & Creative Marketing",
+          stage: "Startup / Early-Stage",
+          stageBucket: "Startup/Early",
+          workMode: "Flexible",
+          location: "San Francisco, CA",
+          isBayArea: true,
+          comp: "$1K–$10K/mo",
+          compMid: 66,
+          track: "PMM & Growth",
+          highlights: [
+            "Turn product capabilities into clear positioning, website copy, launch announcements, and demonstrations.",
+            "Build apps with Codual so your content comes from firsthand experience.",
+            "Create tutorials, short videos, and examples that help people understand what they can make and how to get started.",
+            "Test distribution through relevant communities, creators, search, social channels, and partnerships.",
+            "Follow the journey from discovery to signup to a first working app, and identify where people lose interest or get stuck.",
+            "Include your resumé and one or two examples of your work.",
+          ],
+        },
+        {
+          id: "JD-07",
+          company: "Box",
+          role: "People Partner, Marketing",
+          domain: "Enterprise / GTM Ops",
+          stage: "Established Big Tech / Public",
+          stageBucket: "Big Tech/Public",
+          workMode: "Hybrid",
+          location: "Redwood City / SF, CA (3+ days)",
+          isBayArea: true,
+          comp: "$118K–$145K + equity",
+          compMid: 131.5,
+          track: "People Partner / HRBP",
+          highlights: [
+            "Serve as a partner to senior business leaders in marketing on organizational effectiveness, leadership development, workforce planning, and change management.",
+            "Execute the implementation of enterprise-wide HR initiatives (e.g., performance management, engagement surveys, inclusive culture)",
+            "Partner with executive stakeholders to design and drive talent strategies",
+            "provide guidance on complex employee relations issues, organizational design, and team restructures",
+            "over 4 years of experience as a HR/People Business Partner experience or adjacent role supporting Go-To-Market teams.",
+            "expected to work from their assigned office a minimum of 3 days per week",
+          ],
+        },
+        {
+          id: "JD-08",
+          company: "Google",
+          role: "Creative Strategist (Search & Maps Marketing)",
+          domain: "Brand & Creative Marketing",
+          stage: "Established Big Tech / Public",
+          stageBucket: "Big Tech/Public",
+          workMode: "Hybrid",
+          location: "San Francisco, CA",
+          isBayArea: true,
+          comp: "$141K–$205K + bonus/equity",
+          compMid: 173,
+          track: "Creative & Brand Strategy",
+          highlights: [
+            "Lead creative strategy, narrative architecture, and crisp single-page creative briefs across integrated brand projects, product launches, and social-first initiatives",
+            "Translate complex frontier AI capabilities, consumer research, and real-time Google Trends data into sharp human insights",
+            "Shape platform-native content strategies, episodic formats, and bespoke activation plans across owned social channels and creator partnerships.",
+            "Partner closely with in-house Design, Motion, Creative Technology, Production, Google Trends, PMMs, and external directors",
+            "5 years of experience in creative strategy, brand planning, communications planning, or integrated marketing",
+            "Portfolio demonstrating sharp, jargon-free brief writing",
+          ],
+        },
+        {
+          id: "JD-09",
+          company: "Intuit (TurboTax - Spring)",
+          role: "Group Creative Director, Art/Design",
+          domain: "Brand & Creative Marketing",
+          stage: "Established Big Tech / Public",
+          stageBucket: "Big Tech/Public",
+          workMode: "Hybrid",
+          location: "Oakland / SF, CA",
+          isBayArea: true,
+          comp: "$220.5K–$323K",
+          compMid: 271.75,
+          track: "Experiential & Retail Design",
+          highlights: [
+            "Creative direct local advertising — OOH, in-store printed materials, window graphics, in-store communications, and digital display content",
+            "Build and maintain the market-level creative system — asset libraries, design frameworks, and templates",
+            "Develop the conceptual territory for field activations and grand openings.",
+            "Own the visual identity of Spring’s in-store programming",
+            "12+ years in art direction and graphic design, with a portfolio that spans brand, marketing, experiential, and environmental work.",
+            "Deep fluency in Figma and Adobe Creative Suite",
+          ],
+        },
+        {
+          id: "JD-10",
+          company: "Rosendin",
+          role: "Construction Marketing & Project Storytelling Specialist",
+          domain: "Brand & Creative Marketing",
+          stage: "Established / Private Enterprise",
+          stageBucket: "Private Enterprise",
+          workMode: "On-site",
+          location: "San Jose, CA",
+          isBayArea: true,
+          comp: "$70K–$91K",
+          compMid: 80.5,
+          track: "B2B Marketing & Proposals",
+          highlights: [
+            "Develop and maintain standard marketing materials, including advertisements, resumes, and project cut-sheets.",
+            "Prepare award submittals and assist with corporate communications.",
+            "Coordinate project photography and special events.",
+            "Assist with developing and updating the annual budget and work with outside marketing firms.",
+            "Assist with proposals as needed.",
+            "Bachelor’s degree in Marketing, Graphics Design, or a related discipline; 2 years of related work experience.",
+          ],
+        },
+        {
+          id: "JD-11",
+          company: "Diablo Ballet",
+          role: "Arts Marketing Specialist: Storytelling & Growth",
+          domain: "Brand & Creative Marketing",
+          stage: "Arts & Nonprofit",
+          stageBucket: "Arts/Nonprofit",
+          workMode: "On-site",
+          location: "Walnut Creek, CA (32 hrs)",
+          isBayArea: true,
+          comp: "$63K–$77K",
+          compMid: 70,
+          track: "Arts & Community Marketing",
+          highlights: [
+            "Create engaging marketing campaigns and collaborate with local partners to boost ticket sales.",
+            "manage campaigns, email outreach, gala coordination, and season subscriptions",
+            "expanding reach and impact through storytelling and strategic campaigns.",
+            "In-person role with a focus on collaboration and community engagement.",
+            "32 hrs, In-Person",
+            "Experience in marketing and a love for the arts.",
+          ],
+        },
+        {
+          id: "JD-12",
+          company: "Zoox",
+          role: "Manager of Brand & Storytelling",
+          domain: "Robotics & Physical AI",
+          stage: "Unicorn / Late-Stage",
+          stageBucket: "Unicorn",
+          workMode: "Hybrid",
+          location: "Foster City, CA",
+          isBayArea: true,
+          comp: "$164K–$197K",
+          compMid: 180.5,
+          track: "Brand Strategy & Architecture",
+          highlights: [
+            "Own the evolution of Zoox's brand strategy, including positioning, brand story, architecture, and customer journey",
+            "Develop messaging frameworks, value propositions, and audience strategies with Product Marketing",
+            "Translate brand strategy into creative briefs and campaign direction for internal teams and external agencies",
+            "Steward brand health through consumer, market, and competitive research",
+            "Lead and develop the Brand & Storytelling team",
+            "At least 10 years of experience in brand strategy, brand marketing, or brand planning",
+          ],
+        },
+        {
+          id: "JD-13",
+          company: "Zoox",
+          role: "Staff Marketing Manager, Content Storytelling",
+          domain: "Robotics & Physical AI",
+          stage: "Unicorn / Late-Stage",
+          stageBucket: "Unicorn",
+          workMode: "Hybrid",
+          location: "Foster City, CA (3 days)",
+          isBayArea: true,
+          comp: "$164K–$227K",
+          compMid: 195.5,
+          track: "Content & Editorial Leadership",
+          highlights: [
+            "Leads Zoox’s Content Storytelling team and owns multi-channel content strategy across social, editorial, email, web, and community channels.",
+            "Establishes narrative pillars, editorial governance, content standards, KPIs, and performance reporting.",
+            "Run the unified editorial calendar in sync with PR and Corporate Comms",
+            "Oversee organic social, the Journal, the monthly eNewsletter, and website content",
+            "Lead, coach, and develop the Content Storytelling team, hire and onboard talent, and manage external agencies, freelancers, and vendors",
+            "8+ years of experience in content strategy, content marketing, social media, or communications, including 3+ years managing a team.",
+          ],
+        },
+        {
+          id: "JD-14",
+          company: "Industrious",
+          role: "Member Experience Manager - San Mateo",
+          domain: "Workplace & Hospitality Ops",
+          stage: "Established / Private Enterprise",
+          stageBucket: "Private Enterprise",
+          workMode: "On-site",
+          location: "Foster City, CA (5 days)",
+          isBayArea: true,
+          comp: "$80K + up to $11K bonus",
+          compMid: 85.5,
+          track: "Hospitality & Unit Ops",
+          highlights: [
+            "This is an in-person hospitality role, based on site 5 days a week",
+            "As the manager of your own location you rely heavily on your business sense to organize all the details and communications to ensure a smooth operation.",
+            "actively identify potential members so that you can deliver them an exceptional day at work.",
+            "pull together the most remarkable events",
+            "Perform repetitive tasks requiring frequent lifting, carrying, pushing, and pulling objects up to 25 lbs.",
+            "Participate in food preparation and cleaning duties",
+          ],
+        },
+        {
+          id: "JD-15",
+          company: "X (Alphabet Moonshot Factory)",
+          role: "Business Innovator",
+          domain: "Forward-Deployed AI",
+          stage: "Established Big Tech / Public",
+          stageBucket: "Big Tech/Public",
+          workMode: "On-site",
+          location: "Mountain View, CA",
+          isBayArea: true,
+          comp: "$165K–$248K + bonus/equity",
+          compMid: 206.5,
+          track: "Venture Building & GTM",
+          highlights: [
+            "Lead market, business, product and partnerships strategy for specific moonshot projects",
+            "Roll up your sleeves on projects as an embedded Business Innovation team member",
+            "Apply first principles systems thinking with the ability to set hypotheses and test them in the market",
+            "Support the investment readiness process for internal ventures preparing to graduate",
+            "5+ years of professional business experience with a significant focus on deep tech",
+            "Deep analytical rigour, including demonstrable expertise with financial modelling",
+          ],
+        },
+        {
+          id: "JD-16",
+          company: "Physical Intelligence (π)",
+          role: "Business Operations",
+          domain: "Robotics & Physical AI",
+          stage: "Unicorn / Late-Stage",
+          stageBucket: "Unicorn",
+          workMode: "On-site",
+          location: "SF / Bay Area",
+          isBayArea: true,
+          comp: "Not listed",
+          compMid: null,
+          track: "Founder-Adjacent BizOps",
+          highlights: [
+            "Own and execute cross-functional projects with high ambiguity and real business impact.",
+            "Drive data, compute, and infrastructure partnerships, from sourcing through negotiation and management.",
+            "Plug into deployment efforts: sourcing opportunities, structuring contracts, pricing, and operational setup.",
+            "Assist with and drive internal scaling initiatives such as office expansion, international operations, and company planning.",
+            "Support investor, board, and external communications including decks, analyses, and prep.",
+            "Act as an execution arm for founders and leaders, translating priorities into outcomes.",
+          ],
+        },
+        {
+          id: "JD-17",
+          company: "RobCo",
+          role: "Account Executive (US)",
+          domain: "Robotics & Physical AI",
+          stage: "Unicorn / Late-Stage",
+          stageBucket: "Unicorn",
+          workMode: "Hybrid",
+          location: "US Remote / Austin, TX",
+          isBayArea: false,
+          comp: "Not listed",
+          compMid: null,
+          track: "Enterprise Sales / AE",
+          highlights: [
+            "Drive Pipeline Generation: Execute target outreach strategies in close collaboration with SDRs",
+            "Manage End-to-End Sales Cycles: Own the complex B2B sales lifecycle from initial discovery and technical scoping through executive negotiations and contract execution.",
+            "Partner closely with Solution Engineering and Product teams",
+            "Maintain rigorous CRM hygiene in Hubspot",
+            "4-6 years of direct enterprise B2B sales experience",
+            "Willingness to travel up to 50–75% within North America",
+          ],
+        },
+        {
+          id: "JD-18",
+          company: "Vanguard",
+          role: "AI Enablement Specialist (OGC)",
+          domain: "Enterprise / GTM Ops",
+          stage: "Established / Private Enterprise",
+          stageBucket: "Private Enterprise",
+          workMode: "Hybrid",
+          location: "Charlotte / Scottsdale / Malvern",
+          isBayArea: false,
+          comp: "Not listed",
+          compMid: null,
+          track: "AI Adoption & Change Mgmt",
+          highlights: [
+            "partners with OGC (Office of General Counsel) team members, managers, leaders, and cross-functional stakeholders to advance AI readiness, adoption, and responsible use",
+            "Leads defined AI readiness and fluency assessments",
+            "Facilitates workflow discovery and stakeholder working sessions",
+            "conduct 4D analysis, and develop future-state workflows",
+            "independently leads defined enablement and adoption workstreams",
+            "applying business analysis, change management, learning, and project management practices",
+          ],
+        },
+        {
+          id: "JD-19",
+          company: "FullStack",
+          role: "Junior Forward Deployed AI - Business Consultant",
+          domain: "Forward-Deployed AI",
+          stage: "Consulting / Services",
+          stageBucket: "Consulting",
+          workMode: "Remote",
+          location: "US Remote (Madison HQ)",
+          isBayArea: false,
+          comp: "Not listed",
+          compMid: null,
+          track: "FD Consulting & Prototyping",
+          highlights: [
+            "embed with an enterprise team, help find the workflows that actually warrant AI, shape the solution alongside the engineering-first FDE",
+            "use tools like Claude to prototype agents and apps yourself, without needing to be a traditional software engineer.",
+            "map the current state, decision points, data inputs, and exceptions, then turn it into specifications",
+            "Support the team after launch — track adoption, quality, and business results",
+            "About 1–2 years of experience in business analysis, operations, consulting, product, or a related field",
+            "FullStack Labs is unable to sponsor or take over sponsorship of an employment visa for this position.",
+          ],
+        },
+        {
+          id: "JD-20",
+          company: "Snowflake",
+          role: "AI Deployment Strategist",
+          domain: "Forward-Deployed AI",
+          stage: "Established Big Tech / Public",
+          stageBucket: "Big Tech/Public",
+          workMode: "Hybrid",
+          location: "3 US Locations (Field)",
+          isBayArea: false,
+          comp: "$124K–$178.2K + bonus/equity",
+          compMid: 151.1,
+          track: "FD Scoping & SOWs",
+          highlights: [
+            "Sit with C-level executives (CEO, COO, CFO, and beyond), and their teams on where AI changes how they operate.",
+            "author Statements of Work that reflect what Snowflake's FDE team can actually deliver.",
+            "Qualify field-originated pipeline.",
+            "Work alongside AEs on contracting and commercials.",
+            "Work with legal to navigate IP, data rights, and contract terms",
+            "AI-native in practice. You use frontier AI tools in your daily work",
+          ],
+        },
+      ];
+
+      // --- State Management ---
+      function loadSavedState() {
+        try {
+          if (window.location.hash.startsWith("#state=")) {
+            const parsed = JSON.parse(decodeURIComponent(window.location.hash.slice(7)));
+            if (parsed && typeof parsed === "object") {
+              return {
+                statuses: parsed.statuses || {},
+                ranks: parsed.ranks || {},
+                quoteTags: parsed.quoteTags || {},
+              };
+            }
+          }
+        } catch (e) {}
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            return {
+              statuses: parsed.statuses || {},
+              ranks: parsed.ranks || {},
+              quoteTags: parsed.quoteTags || {},
+            };
+          }
+        } catch (e) {}
+        return { statuses: {}, ranks: {}, quoteTags: {} };
+      }
+
+      const persisted = loadSavedState();
+
+      const state = {
+        statuses: persisted.statuses,
+        ranks: persisted.ranks,
+        quoteTags: persisted.quoteTags,
+        activeTab: "explorer", // explorer | triage | quotes
+        search: "",
+        domainFilter: "All",
+        stageFilter: "All",
+        modeFilter: "All",
+        statusFilter: "All",
+        bayAreaOnly: false,
+        fitLens: "fde", // fde | gtm | creative
+        sortBy: "rank",
+        triageFilter: "All",
+        quoteBankFilter: "All",
+        expandedCards: {},
+        drawerRoleId: null,
+        confirmReset: false,
+      };
+
+      function saveState() {
+        try {
+          window.localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify({
+              statuses: state.statuses,
+              ranks: state.ranks,
+              quoteTags: state.quoteTags,
+            })
+          );
+        } catch (e) {}
+      }
+
+      // --- Helpers ---
+      function esc(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function csvCell(val) {
+        const s = String(val ?? "");
+        if (s.includes('"') || s.includes(",") || s.includes("\n") || s.includes("\r")) {
+          return '"' + s.split('"').join('""') + '"';
+        }
+        return s;
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast-bar");
+        el.textContent = msg;
+        el.classList.remove("hidden");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.add("hidden"), 2800);
+      }
+
+      function computeFitScore(role, lens) {
+        const text = `${role.role} ${role.track} ${role.domain} ${role.highlights.join(" ")}`.toLowerCase();
+        let score = 48;
+        const terms =
+          lens === "fde"
+            ? ["forward deployed", "deployment", "workflow", "prototype", "sow", "scoping", "llm", "agent", "client"]
+            : lens === "creative"
+            ? ["brand", "creative", "story", "narrative", "design", "campaign", "editorial", "brief", "content"]
+            : ["gtm", "sales", "account", "partnership", "revenue", "commercial", "bizops", "strategy", "customer"];
+        terms.forEach((t) => {
+          if (text.includes(t)) score += 5;
+        });
+        if (role.isBayArea) score += 6;
+        if (typeof role.compMid === "number" && role.compMid >= 150) score += 5;
+        return Math.max(0, Math.min(100, score));
+      }
+
+      function summarizeQuoteTags(roleId) {
+        const map = state.quoteTags[roleId] || {};
+        let green = 0;
+        let red = 0;
+        Object.values(map).forEach((v) => {
+          if (v === "Green") green += 1;
+          if (v === "Red") red += 1;
+        });
+        return { green, red };
+      }
+
+      function getEnrichedRoles() {
+        return INITIAL_ROLES.map((r) => {
+          const status = state.statuses[r.id] || "Unlabeled";
+          const rawRank = state.ranks[r.id];
+          const rank = typeof rawRank === "number" && Number.isFinite(rawRank) ? rawRank : null;
+          return {
+            ...r,
+            status,
+            rank,
+            quoteSignal: summarizeQuoteTags(r.id),
+            fitScore: computeFitScore(r, state.fitLens),
+          };
+        });
+      }
+
+      function sortRoles(list) {
+        return [...list].sort((a, b) => {
+          if (state.sortBy === "rank") {
+            if (a.rank !== null && b.rank !== null) return a.rank - b.rank;
+            if (a.rank !== null) return -1;
+            if (b.rank !== null) return 1;
+            return b.fitScore - a.fitScore;
+          }
+          if (state.sortBy === "fit") return b.fitScore - a.fitScore;
+          if (state.sortBy === "quotes") {
+            const diffA = a.quoteSignal.green - a.quoteSignal.red;
+            const diffB = b.quoteSignal.green - b.quoteSignal.red;
+            if (diffB !== diffA) return diffB - diffA;
+            return b.quoteSignal.green - a.quoteSignal.green;
+          }
+          if (state.sortBy === "comp") return (b.compMid ?? -1) - (a.compMid ?? -1);
+          return a.company.localeCompare(b.company);
+        });
+      }
+
+      function getFilteredRoles(enriched) {
+        const q = state.search.trim().toLowerCase();
+        const matches = enriched.filter((r) => {
+          if (state.domainFilter !== "All" && r.domain !== state.domainFilter) return false;
+          if (state.stageFilter !== "All" && r.stageBucket !== state.stageFilter) return false;
+          if (state.modeFilter !== "All" && r.workMode !== state.modeFilter) return false;
+          if (state.statusFilter !== "All" && r.status !== state.statusFilter) return false;
+          if (state.bayAreaOnly && !r.isBayArea) return false;
+          if (q) {
+            const hay = `${r.id} ${r.company} ${r.role} ${r.track} ${r.location} ${r.highlights.join(" ")}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+        return sortRoles(matches);
+      }
+
+      // --- Mutations ---
+      function setQuoteTag(roleId, qIdx, nextTag) {
+        const cur = { ...(state.quoteTags[roleId] || {}) };
+        if (nextTag === "Clear" || cur[qIdx] === nextTag) {
+          delete cur[qIdx];
+        } else {
+          cur[qIdx] = nextTag;
+        }
+        state.quoteTags[roleId] = cur;
+        saveState();
+        render();
+      }
+
+      function setRoleStatus(roleId, nextStatus) {
+        state.statuses[roleId] = nextStatus;
+        if (nextStatus === "Green" || nextStatus === "Red") {
+          if (typeof state.ranks[roleId] !== "number") {
+            const used = Object.values(state.ranks).filter((v) => typeof v === "number");
+            state.ranks[roleId] = used.length ? Math.max(...used) + 1 : 1;
+          }
+        }
+        saveState();
+        render();
+      }
+
+      function setRoleRank(roleId, value) {
+        const parsed = parseInt(value, 10);
+        state.ranks[roleId] = Number.isFinite(parsed) && parsed > 0 ? parsed : null;
+        saveState();
+        render();
+      }
+
+      function swapRank(roleId, direction) {
+        const enriched = getEnrichedRoles();
+        const triaged = sortRoles(enriched.filter((r) => r.status === "Green" || r.status === "Red"));
+        const idx = triaged.findIndex((r) => r.id === roleId);
+        const targetIdx = direction === "up" ? idx - 1 : idx + 1;
+        if (idx < 0 || targetIdx < 0 || targetIdx >= triaged.length) return;
+        const current = triaged[idx];
+        const target = triaged[targetIdx];
+        const currentRank = current.rank ?? idx + 1;
+        const targetRank = target.rank ?? targetIdx + 1;
+        state.ranks[current.id] = targetRank === currentRank ? targetIdx + 1 : targetRank;
+        state.ranks[target.id] = currentRank === targetRank ? idx + 1 : currentRank;
+        state.sortBy = "rank";
+        saveState();
+        render();
+      }
+
+      function autoRankTriaged() {
+        const enriched = getEnrichedRoles();
+        const ordered = enriched
+          .filter((r) => r.status === "Green" || r.status === "Red")
+          .sort((a, b) => {
+            if (a.status !== b.status) return a.status === "Green" ? -1 : 1;
+            const sA = a.fitScore + (a.quoteSignal.green - a.quoteSignal.red) * 4;
+            const sB = b.fitScore + (b.quoteSignal.green - b.quoteSignal.red) * 4;
+            return sB - sA;
+          });
+        ordered.forEach((r, idx) => {
+          state.ranks[r.id] = idx + 1;
+        });
+        state.sortBy = "rank";
+        saveState();
+        render();
+        showToast("Auto-ranked triaged JDs by Fit & Quote Signal.");
+      }
+
+      function copyShareLink() {
+        const payload = encodeURIComponent(
+          JSON.stringify({
+            statuses: state.statuses,
+            ranks: state.ranks,
+            quoteTags: state.quoteTags,
+          })
+        );
+        const baseUrl = window.location.href.split("#")[0];
+        const shareUrl = `${baseUrl}#state=${payload}`;
+        try {
+          window.history.replaceState(null, "", `#state=${payload}`);
+        } catch (e) {}
+
+        // Reliable clipboard copy compatible with iframes and standalone hosts
+        const ta = document.createElement("textarea");
+        ta.value = shareUrl;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast("Shareable link copied! Anyone opening it sees your Green/Red tags.");
+        } catch (e) {
+          showToast("URL updated in address bar — copy it from your browser.");
+        }
+        document.body.removeChild(ta);
+
+        const label = document.getElementById("share-label");
+        label.textContent = "Link Copied!";
+        setTimeout(() => {
+          label.textContent = "Share State";
+        }, 2400);
+      }
+
+      function exportCsv() {
+        const enriched = getEnrichedRoles();
+        const rows =
+          state.activeTab === "triage"
+            ? sortRoles(enriched.filter((r) => r.status === "Green" || r.status === "Red"))
+            : getFilteredRoles(enriched);
+
+        const headers = [
+          "Rank",
+          "Screening Status",
+          "Job ID",
+          "Company",
+          "Role",
+          "Domain Grouping",
+          "Company Stage",
+          "Work Mode",
+          "Location",
+          "Comp Range",
+          "Key Track",
+          "Fit Score",
+          "Quote Signals (Green/Red)",
+          "Top 6 JD Highlights (Exact Quotes + Tags)",
+        ];
+
+        const lines = [
+          headers.map(csvCell).join(","),
+          ...rows.map((r) =>
+            [
+              r.rank ?? "",
+              r.status,
+              r.id,
+              r.company,
+              r.role,
+              r.domain,
+              r.stage,
+              r.workMode,
+              r.location,
+              r.comp,
+              r.track,
+              r.fitScore,
+              `${r.quoteSignal.green}G / ${r.quoteSignal.red}R`,
+              r.highlights
+                .map((h, i) => {
+                  const qTag = state.quoteTags[r.id]?.[i];
+                  return `${i + 1}) ${qTag ? `[${qTag.toUpperCase()}] ` : ""}"${h}"`;
+                })
+                .join(" ; "),
+            ]
+              .map(csvCell)
+              .join(",")
+          ),
+        ];
+
+        const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = state.activeTab === "triage" ? "green_red_ranked_jds.csv" : "filtered_job_screening.csv";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("CSV exported.");
+      }
+
+      // --- Rendering ---
+      function initStaticSelects() {
+        document.getElementById("stage-select").innerHTML = STAGE_BUCKETS.map(
+          (s) => `<option value="${esc(s)}">${esc(s)}</option>`
+        ).join("");
+        document.getElementById("mode-select").innerHTML = WORK_MODES.map(
+          (m) => `<option value="${esc(m)}">${esc(m)}</option>`
+        ).join("");
+        document.getElementById("status-select").innerHTML = STATUS_OPTIONS.map(
+          (st) => `<option value="${esc(st)}">${esc(st)}</option>`
+        ).join("");
+      }
+
+      function render() {
+        const enriched = getEnrichedRoles();
+
+        // Counts
+        let green = 0, red = 0, bayArea = 0, greenQuotes = 0, redQuotes = 0;
+        const domainCounts = { All: enriched.length };
+        enriched.forEach((r) => {
+          if (r.status === "Green") green++;
+          if (r.status === "Red") red++;
+          if (r.isBayArea) bayArea++;
+          greenQuotes += r.quoteSignal.green;
+          redQuotes += r.quoteSignal.red;
+          domainCounts[r.domain] = (domainCounts[r.domain] || 0) + 1;
+        });
+
+        // 1. Nav Tabs
+        document.getElementById("nav-tabs").innerHTML = [
+          { id: "explorer", label: `Explore (${enriched.length})` },
+          { id: "triage", label: `Ranked JDs (${green + red})` },
+          { id: "quotes", label: `Quote Bank (${greenQuotes + redQuotes})` },
+        ]
+          .map(
+            (t) => `
+          <button
+            type="button"
+            data-action="switch-tab"
+            data-tab="${t.id}"
+            class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition cursor-pointer ${
+              state.activeTab === t.id
+                ? "bg-white text-stone-900 shadow-sm"
+                : "text-stone-600 hover:text-stone-900"
+            }"
+          >${esc(t.label)}</button>`
+          )
+          .join("");
+
+        // 2. KPI Strip
+        document.getElementById("kpi-strip").innerHTML = `
+          <div class="bg-white rounded-2xl border border-stone-200/90 p-4">
+            <div class="text-[10px] font-semibold uppercase tracking-widest text-stone-500">Total JDs</div>
+            <div class="text-2xl font-serif font-semibold text-stone-900 mt-1 tabular-nums">${enriched.length}</div>
+          </div>
+          <button type="button" data-action="kpi-status" data-status="Green" class="rounded-2xl border p-4 text-left transition cursor-pointer ${
+            state.statusFilter === "Green" ? "bg-emerald-50 border-emerald-400" : "bg-white border-emerald-200/80 hover:bg-emerald-50/40"
+          }">
+            <div class="text-[10px] font-semibold uppercase tracking-widest text-emerald-700">Green JDs</div>
+            <div class="text-2xl font-serif font-semibold text-emerald-700 mt-1 tabular-nums">${green}</div>
+          </button>
+          <button type="button" data-action="kpi-status" data-status="Red" class="rounded-2xl border p-4 text-left transition cursor-pointer ${
+            state.statusFilter === "Red" ? "bg-rose-50 border-rose-400" : "bg-white border-rose-200/80 hover:bg-rose-50/40"
+          }">
+            <div class="text-[10px] font-semibold uppercase tracking-widest text-rose-700">Red JDs</div>
+            <div class="text-2xl font-serif font-semibold text-rose-700 mt-1 tabular-nums">${red}</div>
+          </button>
+          <button type="button" data-action="kpi-quotes" data-qfilter="Green" class="bg-white rounded-2xl border border-emerald-200/70 p-4 text-left hover:bg-emerald-50/40 transition cursor-pointer">
+            <div class="text-[10px] font-semibold uppercase tracking-widest text-emerald-700">Green Quotes</div>
+            <div class="text-2xl font-serif font-semibold text-emerald-800 mt-1 tabular-nums">${greenQuotes}</div>
+          </button>
+          <button type="button" data-action="kpi-quotes" data-qfilter="Red" class="bg-white rounded-2xl border border-rose-200/70 p-4 text-left hover:bg-rose-50/40 transition cursor-pointer">
+            <div class="text-[10px] font-semibold uppercase tracking-widest text-rose-700">Red Quotes</div>
+            <div class="text-2xl font-serif font-semibold text-rose-800 mt-1 tabular-nums">${redQuotes}</div>
+          </button>
+          <button type="button" data-action="toggle-bay" class="rounded-2xl border p-4 text-left transition cursor-pointer ${
+            state.bayAreaOnly ? "bg-amber-50 border-amber-400" : "bg-white border-stone-200/90 hover:bg-stone-50"
+          }">
+            <div class="text-[10px] font-semibold uppercase tracking-widest text-amber-800">Bay Area Roles</div>
+            <div class="text-2xl font-serif font-semibold text-amber-900 mt-1 tabular-nums">${bayArea}</div>
+          </button>
+        `;
+
+        // 3. Filter Bar visibility & controls
+        const filterBar = document.getElementById("filter-bar");
+        if (state.activeTab === "explorer") {
+          filterBar.classList.remove("hidden");
+          document.getElementById("stage-select").value = state.stageFilter;
+          document.getElementById("mode-select").value = state.modeFilter;
+          document.getElementById("status-select").value = state.statusFilter;
+          document.getElementById("sort-select").value = state.sortBy;
+
+          const bayBtn = document.getElementById("btn-bay-area");
+          bayBtn.className = `flex-1 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer ${
+            state.bayAreaOnly
+              ? "bg-amber-100 text-amber-950 border-amber-300"
+              : "bg-white text-stone-700 border-stone-200 hover:bg-stone-50"
+          }`;
+
+          document.getElementById("lens-buttons").innerHTML = [
+            { id: "fde", label: "Forward-Deployed" },
+            { id: "gtm", label: "GTM / BizOps" },
+            { id: "creative", label: "Brand / Creative" },
+          ]
+            .map(
+              (l) => `
+            <button type="button" data-action="set-lens" data-lens="${l.id}" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer ${
+              state.fitLens === l.id
+                ? "bg-stone-900 text-amber-300 border-stone-900"
+                : "bg-white text-stone-700 border-stone-200 hover:bg-stone-50"
+            }">${esc(l.label)}</button>`
+            )
+            .join("");
+
+          document.getElementById("domain-pills").innerHTML =
+            `<span class="text-[11px] font-semibold uppercase tracking-wider text-stone-400 mr-1">Domain:</span>` +
+            DOMAINS.map(
+              (d) => `
+              <button type="button" data-action="set-domain" data-domain="${esc(d)}" class="px-3 py-1 rounded-full text-xs font-medium border transition cursor-pointer ${
+                state.domainFilter === d
+                  ? "bg-stone-900 text-white border-stone-900"
+                  : "bg-[#FAF8F5] text-stone-700 border-stone-200 hover:bg-stone-100"
+              }">${esc(d)} <span class="${state.domainFilter === d ? "text-stone-300" : "text-stone-400"}">(${domainCounts[d] || 0})</span></button>`
+            ).join("");
+        } else {
+          filterBar.classList.add("hidden");
+        }
+
+        // 4. Main View
+        const viewRoot = document.getElementById("view-root");
+        if (state.activeTab === "explorer") {
+          renderExplorer(viewRoot, enriched);
+        } else if (state.activeTab === "triage") {
+          renderTriage(viewRoot, enriched, green, red);
+        } else {
+          renderQuoteBank(viewRoot, enriched, greenQuotes, redQuotes);
+        }
+
+        // 5. Drawer
+        renderDrawer(enriched);
+      }
+
+      function renderExplorer(container, enriched) {
+        const filtered = getFilteredRoles(enriched);
+        if (!filtered.length) {
+          container.innerHTML = `
+            <div class="bg-white rounded-2xl border border-stone-200 p-10 text-center space-y-3">
+              <p class="text-base font-serif font-semibold text-stone-900">No roles match your current filters</p>
+              <button type="button" data-action="clear-filters" class="px-4 py-2 rounded-xl text-xs font-semibold bg-stone-900 text-white hover:bg-stone-800 cursor-pointer">
+                Reset All Filters
+              </button>
+            </div>`;
+          return;
+        }
+
+        const headerHtml = `
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-stone-600">
+            <span>Showing <strong class="text-stone-900">${filtered.length}</strong> of ${INITIAL_ROLES.length} job descriptions</span>
+            <span class="text-xs text-stone-500">Tap <strong class="text-emerald-700">G</strong> / <strong class="text-rose-700">R</strong> on any quote directly, or expand all 6</span>
+          </div>`;
+
+        const cardsHtml = filtered
+          .map((r) => {
+            const expanded = Boolean(state.expandedCards[r.id]);
+            const indices = expanded ? [0, 1, 2, 3, 4, 5] : [0, 1, 2];
+            const borderCls =
+              r.status === "Green"
+                ? "border-emerald-300/90"
+                : r.status === "Red"
+                ? "border-rose-300/90"
+                : "border-stone-200/90 hover:border-stone-300";
+
+            const quotesHtml = indices
+              .map((qIdx) => {
+                const qTag = state.quoteTags[r.id]?.[qIdx];
+                const qCls =
+                  qTag === "Green"
+                    ? "bg-emerald-50/95 border-emerald-300 text-emerald-950"
+                    : qTag === "Red"
+                    ? "bg-rose-50/95 border-rose-300 text-rose-950"
+                    : "bg-white border-stone-200/80 text-stone-700";
+
+                return `
+                  <div class="rounded-lg px-3 py-2 border text-xs flex items-start justify-between gap-2.5 transition ${qCls}">
+                    <p class="leading-relaxed">
+                      <span class="font-semibold text-stone-400 mr-1.5">${qIdx + 1}.</span>“${esc(r.highlights[qIdx])}”
+                    </p>
+                    <div class="flex items-center gap-1 shrink-0 pt-0.5">
+                      <button type="button" data-action="tag-quote" data-role="${r.id}" data-qidx="${qIdx}" data-tag="Green" class="w-6 h-6 rounded-md text-[10px] font-bold border transition cursor-pointer ${
+                        qTag === "Green"
+                          ? "bg-emerald-600 text-white border-emerald-600"
+                          : "bg-white text-emerald-700 border-emerald-200 hover:bg-emerald-50"
+                      }" title="Mark Quote ${qIdx + 1} Green">G</button>
+                      <button type="button" data-action="tag-quote" data-role="${r.id}" data-qidx="${qIdx}" data-tag="Red" class="w-6 h-6 rounded-md text-[10px] font-bold border transition cursor-pointer ${
+                        qTag === "Red"
+                          ? "bg-rose-600 text-white border-rose-600"
+                          : "bg-white text-rose-700 border-rose-200 hover:bg-rose-50"
+                      }" title="Mark Quote ${qIdx + 1} Red">R</button>
+                    </div>
+                  </div>`;
+              })
+              .join("");
+
+            return `
+              <article class="bg-white rounded-2xl border p-5 flex flex-col justify-between gap-4 transition hover:shadow-[0_8px_28px_rgba(28,25,23,0.06)] ${borderCls}">
+                <div class="space-y-3.5">
+                  <div class="flex items-start justify-between gap-3">
+                    <div class="min-w-0">
+                      <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="text-[11px] font-mono text-stone-400">${esc(r.id)}</span>
+                        <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${
+                          DOMAIN_STYLES[r.domain] || "bg-stone-100 text-stone-700 border-stone-200"
+                        }">${esc(r.domain)}</span>
+                        <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-700 font-medium">${esc(r.stageBucket)}</span>
+                      </div>
+                      <h2 class="text-lg font-serif font-semibold text-stone-900 mt-2 leading-snug">${esc(r.role)}</h2>
+                      <div class="text-sm font-medium text-stone-700 mt-0.5">${esc(r.company)}</div>
+                    </div>
+                    <div class="text-right shrink-0 space-y-1">
+                      <div class="inline-block text-xs font-semibold text-amber-950 bg-amber-100/90 border border-amber-300/80 px-2.5 py-1 rounded-lg tabular-nums">
+                        Fit ${r.fitScore}
+                      </div>
+                      <div class="text-[11px] font-medium text-stone-500 tabular-nums">
+                        <span class="text-emerald-700 font-semibold">${r.quoteSignal.green}G</span> /
+                        <span class="text-rose-700 font-semibold">${r.quoteSignal.red}R</span> quotes
+                      </div>
+                      ${r.rank !== null ? `<div class="text-[11px] font-bold text-stone-700 tabular-nums">Rank #${r.rank}</div>` : ""}
+                    </div>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-stone-500">
+                    <span>📍 ${esc(r.location)} • ${esc(r.workMode)}</span>
+                    <span>💼 ${esc(r.track)}</span>
+                    <span class="font-medium text-stone-700">💰 ${esc(r.comp)}</span>
+                  </div>
+
+                  <div class="bg-[#FAF8F5] rounded-xl p-3.5 border border-stone-200/80 space-y-2">
+                    <div class="flex items-center justify-between text-[10px] font-semibold uppercase tracking-widest text-stone-500">
+                      <span>Exact JD Quotes (Tag Each)</span>
+                      <button type="button" data-action="toggle-expand" data-role="${r.id}" class="text-stone-700 hover:text-stone-900 font-semibold cursor-pointer">
+                        ${expanded ? "Collapse ▲" : "Show all 6 ▼"}
+                      </button>
+                    </div>
+                    <div class="space-y-1.5">${quotesHtml}</div>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-stone-100">
+                  <div class="inline-flex items-center gap-1.5">
+                    <span class="text-[10px] font-semibold uppercase tracking-wider text-stone-400 mr-1">JD Verdict:</span>
+                    <button type="button" data-action="set-status" data-role="${r.id}" data-status="Green" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer ${
+                      r.status === "Green"
+                        ? "bg-emerald-600 text-white border-emerald-600"
+                        : "bg-white text-emerald-700 border-emerald-200 hover:bg-emerald-50"
+                    }">Green</button>
+                    <button type="button" data-action="set-status" data-role="${r.id}" data-status="Red" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer ${
+                      r.status === "Red"
+                        ? "bg-rose-600 text-white border-rose-600"
+                        : "bg-white text-rose-700 border-rose-200 hover:bg-rose-50"
+                    }">Red</button>
+                    ${
+                      r.status !== "Unlabeled"
+                        ? `<button type="button" data-action="set-status" data-role="${r.id}" data-status="Unlabeled" class="px-2 py-1.5 rounded-lg text-xs text-stone-500 hover:bg-stone-100 cursor-pointer">Clear</button>`
+                        : ""
+                    }
+                  </div>
+                  <button type="button" data-action="open-drawer" data-role="${r.id}" class="text-xs font-semibold text-stone-900 hover:text-amber-800 underline underline-offset-4 cursor-pointer">
+                    Open Full Drawer →
+                  </button>
+                </div>
+              </article>`;
+          })
+          .join("");
+
+        container.innerHTML = `${headerHtml}<div class="grid grid-cols-1 lg:grid-cols-2 gap-5">${cardsHtml}</div>`;
+      }
+
+      function renderTriage(container, enriched, greenCount, redCount) {
+        const triaged = sortRoles(
+          enriched.filter((r) => {
+            if (r.status !== "Green" && r.status !== "Red") return false;
+            if (state.triageFilter !== "All" && r.status !== state.triageFilter) return false;
+            return true;
+          })
+        );
+
+        const controls = `
+          <div class="bg-white rounded-2xl border border-stone-200/90 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              ${["All", "Green", "Red"]
+                .map((tf) => {
+                  const lbl =
+                    tf === "All"
+                      ? `All Triaged (${greenCount + redCount})`
+                      : tf === "Green"
+                      ? `Green Only (${greenCount})`
+                      : `Red Only (${redCount})`;
+                  return `<button type="button" data-action="triage-filter" data-tf="${tf}" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+                    state.triageFilter === tf
+                      ? "bg-stone-900 text-white border-stone-900"
+                      : "bg-white text-stone-700 border-stone-200 hover:bg-stone-50"
+                  }">${lbl}</button>`;
+                })
+                .join("")}
+            </div>
+            <button type="button" data-action="auto-rank" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-amber-500 text-stone-950 hover:bg-amber-400 transition cursor-pointer">
+              Auto-Rank by Fit & Quote Signal
+            </button>
+          </div>`;
+
+        if (!triaged.length) {
+          container.innerHTML = `
+            ${controls}
+            <div class="bg-white rounded-2xl border border-stone-200 p-12 text-center space-y-2">
+              <p class="text-lg font-serif font-semibold text-stone-900">No Green or Red JDs tagged yet</p>
+              <p class="text-sm text-stone-500 max-w-md mx-auto">Switch to <strong>Explore</strong> and click <strong>Green</strong> or <strong>Red</strong> on any JD to start ranking.</p>
+            </div>`;
+          return;
+        }
+
+        const greenRows = triaged.filter((r) => r.status === "Green");
+        const redRows = triaged.filter((r) => r.status === "Red");
+
+        const renderColumn = (title, rows, headerCls) => `
+          <div class="bg-white rounded-2xl border border-stone-200/90 overflow-hidden">
+            <div class="px-5 py-3.5 border-b font-serif font-semibold text-base ${headerCls}">${title} (${rows.length})</div>
+            <div class="divide-y divide-stone-100">
+              ${
+                rows.length === 0
+                  ? `<div class="p-6 text-sm text-stone-400">No JDs in this bucket yet.</div>`
+                  : rows
+                      .map(
+                        (r) => `
+                  <div class="p-4 flex items-start justify-between gap-3">
+                    <div class="space-y-1 min-w-0">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <label class="text-[11px] text-stone-500 flex items-center gap-1">
+                          #<input type="number" min="1" value="${r.rank ?? ""}" data-action="rank-input" data-role="${r.id}" class="w-14 px-1.5 py-0.5 text-xs font-bold border border-stone-300 rounded-md bg-[#FAF8F5] text-stone-900 tabular-nums" />
+                        </label>
+                        <button type="button" data-action="open-drawer" data-role="${r.id}" class="text-sm font-semibold text-stone-900 hover:text-amber-800 truncate cursor-pointer text-left">
+                          ${esc(r.company)} — ${esc(r.role)}
+                        </button>
+                      </div>
+                      <div class="text-xs text-stone-500">
+                        ${esc(r.domain)} • ${esc(r.location)} • Fit ${r.fitScore} •
+                        <span class="text-emerald-700 font-semibold">${r.quoteSignal.green}G</span>/<span class="text-rose-700 font-semibold">${r.quoteSignal.red}R</span> quotes
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                      <button type="button" data-action="swap-rank" data-role="${r.id}" data-dir="up" class="px-2 py-1 rounded-lg border border-stone-200 hover:bg-stone-50 text-xs cursor-pointer" title="Move up">↑</button>
+                      <button type="button" data-action="swap-rank" data-role="${r.id}" data-dir="down" class="px-2 py-1 rounded-lg border border-stone-200 hover:bg-stone-50 text-xs cursor-pointer" title="Move down">↓</button>
+                      <button type="button" data-action="set-status" data-role="${r.id}" data-status="${r.status === "Green" ? "Red" : "Green"}" class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-stone-200 hover:bg-stone-50 cursor-pointer">Flip</button>
+                    </div>
+                  </div>`
+                      )
+                      .join("")
+              }
+            </div>
+          </div>`;
+
+        container.innerHTML = `
+          ${controls}
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            ${renderColumn("Green JDs (Ranked Shortlist)", greenRows, "border-emerald-200 bg-emerald-50/70 text-emerald-900")}
+            ${renderColumn("Red JDs (Ranked Pass / Dealbreakers)", redRows, "border-rose-200 bg-rose-50/70 text-rose-900")}
+          </div>`;
+      }
+
+      function renderQuoteBank(container, enriched, greenQuotes, redQuotes) {
+        const items = [];
+        enriched.forEach((role) => {
+          const map = state.quoteTags[role.id] || {};
+          role.highlights.forEach((text, idx) => {
+            const tag = map[idx];
+            if (tag === "Green" || tag === "Red") {
+              items.push({ role, idx, text, tag });
+            }
+          });
+        });
+
+        items.sort((a, b) => {
+          if (a.tag !== b.tag) return a.tag === "Green" ? -1 : 1;
+          return a.role.company.localeCompare(b.role.company);
+        });
+
+        const filtered =
+          state.quoteBankFilter === "All"
+            ? items
+            : items.filter((i) => i.tag === state.quoteBankFilter);
+
+        const controls = `
+          <div class="bg-white rounded-2xl border border-stone-200/90 p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              ${[
+                { id: "All", label: `All Tagged Quotes (${items.length})` },
+                { id: "Green", label: `Green Signals (${greenQuotes})` },
+                { id: "Red", label: `Red Flags (${redQuotes})` },
+              ]
+                .map(
+                  (o) => `<button type="button" data-action="quote-bank-filter" data-qbf="${o.id}" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+                    state.quoteBankFilter === o.id
+                      ? "bg-stone-900 text-white border-stone-900"
+                      : "bg-white text-stone-700 border-stone-200 hover:bg-stone-50"
+                  }">${o.label}</button>`
+                )
+                .join("")}
+            </div>
+            <span class="text-xs text-stone-500">Every individual JD quote you mark Green or Red is collected here.</span>
+          </div>`;
+
+        if (!filtered.length) {
+          container.innerHTML = `
+            ${controls}
+            <div class="bg-white rounded-2xl border border-stone-200 p-12 text-center space-y-2">
+              <p class="text-lg font-serif font-semibold text-stone-900">No individual quotes tagged yet</p>
+              <p class="text-sm text-stone-500 max-w-md mx-auto">Click <strong>G</strong> or <strong>R</strong> next to any verbatim JD highlight in <strong>Explore</strong> to build your signal library.</p>
+            </div>`;
+          return;
+        }
+
+        const cards = filtered
+          .map(
+            (item) => `
+          <div class="rounded-2xl border p-4 space-y-3 ${
+            item.tag === "Green" ? "bg-emerald-50/75 border-emerald-200" : "bg-rose-50/75 border-rose-200"
+          }">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full ${
+                item.tag === "Green" ? "bg-emerald-600 text-white" : "bg-rose-600 text-white"
+              }">${item.tag} Quote #${item.idx + 1}</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-action="tag-quote" data-role="${item.role.id}" data-qidx="${item.idx}" data-tag="${item.tag === "Green" ? "Red" : "Green"}" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-white border border-stone-200 text-stone-700 hover:bg-stone-50 cursor-pointer">Flip</button>
+                <button type="button" data-action="tag-quote" data-role="${item.role.id}" data-qidx="${item.idx}" data-tag="Clear" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-white border border-stone-200 text-stone-500 hover:bg-stone-50 cursor-pointer">Remove</button>
+              </div>
+            </div>
+            <blockquote class="text-sm font-medium text-stone-900 leading-relaxed">“${esc(item.text)}”</blockquote>
+            <div class="flex items-center justify-between text-xs text-stone-600 pt-2 border-t border-stone-200/60">
+              <span class="truncate font-medium">${esc(item.role.company)} — ${esc(item.role.role)}</span>
+              <button type="button" data-action="open-drawer" data-role="${item.role.id}" class="shrink-0 font-semibold text-stone-900 hover:text-amber-800 underline underline-offset-4 cursor-pointer ml-2">Inspect JD</button>
+            </div>
+          </div>`
+          )
+          .join("");
+
+        container.innerHTML = `${controls}<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${cards}</div>`;
+      }
+
+      function renderDrawer(enriched) {
+        const root = document.getElementById("drawer-root");
+        const role = enriched.find((r) => r.id === state.drawerRoleId);
+        if (!role) {
+          root.innerHTML = "";
+          return;
+        }
+
+        const quotesHtml = role.highlights
+          .map((quote, idx) => {
+            const qTag = state.quoteTags[role.id]?.[idx];
+            const cls =
+              qTag === "Green"
+                ? "bg-emerald-50/90 border-emerald-300 text-emerald-950"
+                : qTag === "Red"
+                ? "bg-rose-50/90 border-rose-300 text-rose-950"
+                : "bg-white border-stone-200 text-stone-800";
+
+            return `
+              <div class="p-4 rounded-2xl border text-sm space-y-3 ${cls}">
+                <div class="leading-relaxed">
+                  <span class="font-semibold text-stone-400 mr-2">${idx + 1}.</span>“${esc(quote)}”
+                </div>
+                <div class="flex items-center gap-2 pt-2 border-t border-stone-200/60">
+                  <button type="button" data-action="tag-quote" data-role="${role.id}" data-qidx="${idx}" data-tag="Green" class="px-2.5 py-1 rounded-lg text-xs font-semibold border cursor-pointer ${
+                    qTag === "Green" ? "bg-emerald-600 text-white border-emerald-600" : "bg-white text-emerald-700 border-emerald-200 hover:bg-emerald-50"
+                  }">Green Quote</button>
+                  <button type="button" data-action="tag-quote" data-role="${role.id}" data-qidx="${idx}" data-tag="Red" class="px-2.5 py-1 rounded-lg text-xs font-semibold border cursor-pointer ${
+                    qTag === "Red" ? "bg-rose-600 text-white border-rose-600" : "bg-white text-rose-700 border-rose-200 hover:bg-rose-50"
+                  }">Red Quote</button>
+                  ${
+                    qTag
+                      ? `<button type="button" data-action="tag-quote" data-role="${role.id}" data-qidx="${idx}" data-tag="Clear" class="px-2 py-1 rounded-lg text-xs text-stone-500 hover:bg-stone-100 cursor-pointer">Clear</button>`
+                      : ""
+                  }
+                </div>
+              </div>`;
+          })
+          .join("");
+
+        root.innerHTML = `
+          <div data-action="close-drawer" class="fixed inset-0 z-50 flex justify-end bg-stone-950/45 backdrop-blur-[2px]">
+            <aside class="w-full max-w-xl bg-[#F8F6F1] h-full overflow-y-auto p-6 shadow-2xl space-y-5 border-l border-stone-200" onclick="event.stopPropagation()">
+              <div class="flex items-start justify-between gap-4 border-b border-stone-200 pb-4">
+                <div>
+                  <div class="text-xs font-mono text-stone-400">${esc(role.id)}</div>
+                  <h3 class="text-xl font-serif font-semibold text-stone-900 mt-0.5">${esc(role.role)}</h3>
+                  <div class="text-sm font-medium text-stone-700">${esc(role.company)}</div>
+                  <div class="text-xs text-stone-500 mt-1">${esc(role.domain)} • ${esc(role.stage)} • ${esc(role.location)} • ${esc(role.comp)}</div>
+                </div>
+                <button type="button" data-action="close-drawer" class="px-2.5 py-1 rounded-xl hover:bg-stone-200/70 text-lg cursor-pointer" aria-label="Close drawer">✕</button>
+              </div>
+
+              <div class="space-y-1.5">
+                <div class="text-[11px] font-semibold uppercase tracking-widest text-stone-500">Overall JD Verdict</div>
+                <div class="grid grid-cols-3 gap-2">
+                  ${["Green", "Red", "Unlabeled"]
+                    .map(
+                      (st) => `
+                    <button type="button" data-action="set-status" data-role="${role.id}" data-status="${st}" class="py-2 px-3 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+                      role.status === st
+                        ? st === "Green"
+                          ? "bg-emerald-600 text-white border-emerald-600"
+                          : st === "Red"
+                          ? "bg-rose-600 text-white border-rose-600"
+                          : "bg-stone-900 text-white border-stone-900"
+                        : "bg-white text-stone-700 border-stone-200 hover:bg-stone-100"
+                    }">${st}</button>`
+                    )
+                    .join("")}
+                </div>
+              </div>
+
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between text-[11px] font-semibold uppercase tracking-widest text-stone-500">
+                  <span>Top 6 Verbatim JD Highlights</span>
+                  <span>
+                    <span class="text-emerald-700">${role.quoteSignal.green} Green</span> •
+                    <span class="text-rose-700">${role.quoteSignal.red} Red</span>
+                  </span>
+                </div>
+                ${quotesHtml}
+              </div>
+            </aside>
+          </div>`;
+      }
+
+      // --- Event Wiring ---
+      document.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-action]");
+        if (!btn) return;
+        const action = btn.dataset.action;
+
+        if (action === "switch-tab") {
+          state.activeTab = btn.dataset.tab;
+          render();
+        } else if (action === "kpi-status") {
+          state.activeTab = "explorer";
+          state.statusFilter = state.statusFilter === btn.dataset.status ? "All" : btn.dataset.status;
+          render();
+        } else if (action === "kpi-quotes") {
+          state.activeTab = "quotes";
+          state.quoteBankFilter = btn.dataset.qfilter;
+          render();
+        } else if (action === "toggle-bay") {
+          state.activeTab = "explorer";
+          state.bayAreaOnly = !state.bayAreaOnly;
+          render();
+        } else if (action === "set-lens") {
+          state.fitLens = btn.dataset.lens;
+          render();
+        } else if (action === "set-domain") {
+          state.domainFilter = btn.dataset.domain;
+          render();
+        } else if (action === "tag-quote") {
+          setQuoteTag(btn.dataset.role, parseInt(btn.dataset.qidx, 10), btn.dataset.tag);
+        } else if (action === "set-status") {
+          setRoleStatus(btn.dataset.role, btn.dataset.status);
+        } else if (action === "toggle-expand") {
+          state.expandedCards[btn.dataset.role] = !state.expandedCards[btn.dataset.role];
+          render();
+        } else if (action === "open-drawer") {
+          state.drawerRoleId = btn.dataset.role;
+          render();
+        } else if (action === "close-drawer") {
+          state.drawerRoleId = null;
+          render();
+        } else if (action === "triage-filter") {
+          state.triageFilter = btn.dataset.tf;
+          render();
+        } else if (action === "quote-bank-filter") {
+          state.quoteBankFilter = btn.dataset.qbf;
+          render();
+        } else if (action === "auto-rank") {
+          autoRankTriaged();
+        } else if (action === "swap-rank") {
+          swapRank(btn.dataset.role, btn.dataset.dir);
+        } else if (action === "clear-filters") {
+          state.search = "";
+          document.getElementById("search-input").value = "";
+          state.domainFilter = "All";
+          state.stageFilter = "All";
+          state.modeFilter = "All";
+          state.statusFilter = "All";
+          state.bayAreaOnly = false;
+          render();
+        }
+      });
+
+      document.addEventListener("change", (e) => {
+        if (e.target.dataset.action === "rank-input") {
+          setRoleRank(e.target.dataset.role, e.target.value);
+        }
+      });
+
+      document.getElementById("search-input").addEventListener("input", (e) => {
+        state.search = e.target.value;
+        render();
+      });
+
+      document.getElementById("stage-select").addEventListener("change", (e) => {
+        state.stageFilter = e.target.value;
+        render();
+      });
+
+      document.getElementById("mode-select").addEventListener("change", (e) => {
+        state.modeFilter = e.target.value;
+        render();
+      });
+
+      document.getElementById("status-select").addEventListener("change", (e) => {
+        state.statusFilter = e.target.value;
+        render();
+      });
+
+      document.getElementById("sort-select").addEventListener("change", (e) => {
+        state.sortBy = e.target.value;
+        render();
+      });
+
+      document.getElementById("btn-bay-area").addEventListener("click", () => {
+        state.bayAreaOnly = !state.bayAreaOnly;
+        render();
+      });
+
+      document.getElementById("btn-clear-filters").addEventListener("click", () => {
+        state.search = "";
+        document.getElementById("search-input").value = "";
+        state.domainFilter = "All";
+        state.stageFilter = "All";
+        state.modeFilter = "All";
+        state.statusFilter = "All";
+        state.bayAreaOnly = false;
+        render();
+      });
+
+      document.getElementById("btn-share").addEventListener("click", copyShareLink);
+      document.getElementById("btn-export").addEventListener("click", exportCsv);
+
+      document.getElementById("btn-reset").addEventListener("click", () => {
+        const lbl = document.getElementById("reset-label");
+        if (!state.confirmReset) {
+          state.confirmReset = true;
+          lbl.textContent = "Confirm?";
+          lbl.classList.remove("hidden");
+          showToast("Click Reset again within 4s to clear all tags.");
+          setTimeout(() => {
+            state.confirmReset = false;
+            lbl.textContent = "Reset";
+          }, 4000);
+          return;
+        }
+        state.confirmReset = false;
+        lbl.textContent = "Reset";
+        state.statuses = {};
+        state.ranks = {};
+        state.quoteTags = {};
+        saveState();
+        try {
+          window.history.replaceState(null, "", window.location.pathname + window.location.search);
+        } catch (e) {}
+        render();
+        showToast("All Green/Red tags and ranks cleared.");
+      });
+
+      // Boot
+      initStaticSelects();
+      render();
+    })();
+  </script>
+</body>
+</html>
