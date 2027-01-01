@@ -57,7 +57,6 @@
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
-    /* Subtle tactile warm paper grain matching reference aesthetic */
     .paper-canvas {
       background-color: #eceae3;
       background-image:
@@ -106,7 +105,6 @@
     .tactile:active {
       transform: scale(0.97);
     }
-    /* Clean inset scrollbars that stay well inside rounded containers */
     ::-webkit-scrollbar {
       width: 7px;
       height: 7px;
@@ -214,9 +212,8 @@
   <!-- Main Application Mount -->
   <main id="app-root" class="max-w-[1440px] mx-auto px-4 sm:px-6 py-6 sm:py-8"></main>
 
-  <!-- Modal & Drawer Mounts -->
+  <!-- Modal Mounts -->
   <div id="slot-modal-root"></div>
-  <div id="drawer-root"></div>
   <div id="confirm-modal-root"></div>
 
   <script>
@@ -233,11 +230,10 @@
           tagline: "Explore what sparks your curiosity across industries, roles, and personal interests.",
           accentBadge: "bg-[#E4F2FF] text-[#1C1B18] border-[#B5DCFF]",
           accentBar: "bg-[#B5DCFF]",
-          hubCardBg: "bg-[#FAF9F6]",
           prevStageId: null,
           nextStageId: "stage2",
           notesPlaceholder:
-            "Write down patterns from Discovery (e.g., 'Focus on customer deployment & strategic PMM, keep Bay Area hybrid, avoid 5-day on-site ops or 50%+ travel')...",
+            "Write down patterns from Discovery (e.g., 'Focus on online/remote customer deployment & strategic PMM, keep Bay Area hybrid, avoid on-site client visits or 50%+ travel')...",
         },
         stage2: {
           id: "stage2",
@@ -248,11 +244,10 @@
           tagline: "Gather feedback from what resonated, focus on your genuine interests, and dive deeper into the right roles.",
           accentBadge: "bg-[#E3DFD7] text-[#1C1B18] border-[#CFCAC0]",
           accentBar: "bg-[#1C1B18]",
-          hubCardBg: "bg-[#FAF9F6]",
           prevStageId: "stage1",
           nextStageId: "stage3",
           notesPlaceholder:
-            "Pull or upload Discovery notes here (e.g., 'Focus on customer deployment and brand storytelling in the Bay Area; prioritize hands-on prototyping & hybrid flexibility')...",
+            "Pull or upload Discovery notes here (e.g., 'Focus on consultative deployment and brand storytelling in the Bay Area; prioritize hands-on prototyping & hybrid flexibility')...",
         },
         stage3: {
           id: "stage3",
@@ -263,7 +258,6 @@
           tagline: "Zero in on exact target roles and map a focused, confident path to obtain them.",
           accentBadge: "bg-[#EAF5EE] text-[#183826] border-[#C2E2CD]",
           accentBar: "bg-[#34A874]",
-          hubCardBg: "bg-[#FAF9F6]",
           prevStageId: "stage2",
           nextStageId: null,
           notesPlaceholder:
@@ -306,13 +300,13 @@
       const THEME_TAXONOMY = [
         {
           id: "deployment_gtm",
-          title: "Customer Deployment & GTM Impact",
-          keywords: ["deployment", "customer", "client", "pipeline", "sales", "gtm", "account", "sow", "contract", "expansion", "demo", "revenue", "commercial", "go-to-market"],
+          title: "Customer Deployment & GTM",
+          keywords: ["deployment", "deploy", "customer", "client", "pipeline", "sales", "gtm", "account", "sow", "contract", "expansion", "demo", "revenue", "commercial", "go-to-market", "adoption", "launch"],
         },
         {
           id: "strategy_ownership",
-          title: "High-Ambiguity Strategy & Ownership",
-          keywords: ["strategy", "strategic", "own", "ambiguity", "gray area", "first principles", "founders", "executive", "c-level", "financial", "modeling", "roadmap", "venture", "unblock"],
+          title: "Strategy, Ambiguity & Ownership",
+          keywords: ["strategy", "strategic", "own", "ambiguity", "gray area", "first principles", "founders", "executive", "c-level", "financial", "modeling", "roadmap", "venture", "unblock", "playbook"],
         },
         {
           id: "brand_storytelling",
@@ -322,19 +316,149 @@
         {
           id: "ai_building",
           title: "Hands-On AI, Prototyping & Workflows",
-          keywords: ["ai", "llm", "agent", "claude", "prototype", "workflow", "prompt", "build", "apps", "product", "technical", "frontier", "automation", "specs", "readiness"],
+          keywords: ["ai", "llm", "agent", "claude", "prototype", "workflow", "prompt", "build", "apps", "product", "technical", "frontier", "automation", "specs", "readiness", "voice ai"],
         },
         {
           id: "schedule_pace",
-          title: "Hours, On-Site Rhythm & Pace",
-          keywords: ["5 days", "3 days", "32 hrs", "in-person", "on-site", "monday", "thursday", "late night", "fast-paced", "tight deadlines", "high-growth", "schedule", "hours", "pace", "uber"],
+          title: "Hours, Location Rhythm & Pace",
+          keywords: ["5 days", "3 days", "32 hrs", "in-person", "on-site", "onsite", "remote", "hybrid", "online", "virtual", "monday", "thursday", "fast-paced", "tight deadlines", "high-growth", "schedule", "hours", "pace"],
         },
         {
           id: "travel_ops_reqs",
           title: "Travel, Physical Tasks & Experience Bars",
-          keywords: ["travel", "50–75%", "on site with customers", "lifting", "25 lbs", "cleaning", "food", "investment banking", "10 years", "12+ years", "8+ years", "5+ years", "3–8 years", "4-6 years"],
+          keywords: ["travel", "50–75%", "50%", "site visit", "on site with customers", "lifting", "25 lbs", "cleaning", "food", "investment banking", "10 years", "12+ years", "8+ years", "5+ years", "3–8 years", "4-6 years"],
         },
       ];
+
+      // --- NUANCE & CONTRASTIVE DIMENSIONS ENGINE ---
+      const NUANCE_AXES = [
+        {
+          id: "delivery_mode",
+          name: "Where & How You Deliver",
+          sideA: {
+            label: "Online / Remote / Hybrid",
+            short: "online / remote / hybrid",
+            terms: ["remote", "100% remote", "online", "virtual", "hybrid", "3 days", "flexible", "32 hrs", "distributed", "async", "digital", "platform-native", "website", "social"],
+          },
+          sideB: {
+            label: "On-Site / Client Visits / Travel",
+            short: "on-site / client-site / travel",
+            terms: ["on-site", "onsite", "on site", "site visit", "site visits", "in-person", "in-office", "5 days", "travel", "50–75%", "50%", "field", "in-store", "grand openings", "on site with customers"],
+          },
+        },
+        {
+          id: "commercial_motion",
+          name: "Customer & GTM Style",
+          sideA: {
+            label: "Consultative / Playbook / Adoption",
+            short: "consultative / playbook / adoption",
+            terms: ["consultative", "playbook", "discovery", "adoption", "workflow", "embed", "enablement", "voice of the customer", "partnerships", "tailoring demos", "solution", "post-launch", "launch"],
+          },
+          sideB: {
+            label: "Quota Sales / Outbound / Contracting",
+            short: "outbound sales / contracts / CRM",
+            terms: ["pipeline generation", "outreach", "sdr", "sdrs", "quota", "crm", "hubspot", "sales cycles", "signed agreement", "contract execution", "contracting", "cold", "ticket sales", "purchasing"],
+          },
+        },
+        {
+          id: "work_altitude",
+          name: "Scope Altitude & Craft",
+          sideA: {
+            label: "Strategy / Narrative / 0→1 Building",
+            short: "strategy / narrative / 0→1 building",
+            terms: ["strategy", "narrative", "architecture", "positioning", "first principles", "from the ground up", "conceptual", "brand story", "creative briefs", "hypotheses", "spearhead", "own the evolution"],
+          },
+          sideB: {
+            label: "Coordination / Admin / Physical Ops",
+            short: "coordination / admin / repetitive ops",
+            terms: ["maintain project plans", "coordinate meetings", "follow up on action items", "standard marketing materials", "cut-sheets", "proposals as needed", "lifting", "25 lbs", "cleaning", "food preparation", "crm hygiene", "resumes"],
+          },
+        },
+        {
+          id: "build_modality",
+          name: "Hands-On Modality",
+          sideA: {
+            label: "AI-Native / Prototyping / Product-Close",
+            short: "hands-on AI / prototyping / product",
+            terms: ["claude", "prototype", "prompt", "llm", "voice ai", "agents", "ai-native", "frontier ai", "build apps", "firsthand experience", "figma", "tutorials", "product capabilities"],
+          },
+          sideB: {
+            label: "Finance / Legal / HR Governance",
+            short: "finance / legal / HR governance",
+            terms: ["investment banking", "financial modelling", "financial modeling", "m&a", "legal", "ip, data rights", "contract reviews", "employee relations", "restructures", "hr initiatives", "general counsel", "budget"],
+          },
+        },
+        {
+          id: "org_rhythm",
+          name: "Org Pace & Structure",
+          sideA: {
+            label: "High-Ambiguity / Fast Ship / Builder",
+            short: "high-ambiguity / fast startup pace",
+            terms: ["ambiguity", "gray area", "fast learners", "monday", "thursday", "roll up your sleeves", "founders", "moonshot", "high-growth", "startup", "unblock", "do not yet have a permanent home"],
+          },
+          sideB: {
+            label: "Enterprise Process / Governance / Scale",
+            short: "enterprise governance / large-scale process",
+            terms: ["enterprise-wide", "editorial governance", "large-scale corporation", "steward", "compliance", "responsible use", "annual budget", "performance reporting", "4d analysis", "c-level"],
+          },
+        },
+        {
+          id: "seniority_shape",
+          name: "Seniority & Team Management",
+          sideA: {
+            label: "IC / Early-to-Mid Bar (1–5 yrs)",
+            short: "hands-on IC / 1–5 yrs bar",
+            terms: ["1-3 year", "1–2 years", "2+ years", "2 years", "3+ years", "4 years", "5 years", "5+ years", "embedded", "independently", "hands-on", "without needing"],
+          },
+          sideB: {
+            label: "Heavy Mgmt / High Seniority (8–12+ yrs)",
+            short: "people mgmt / 8–12+ yrs bar",
+            terms: ["8+ years", "10 years", "12+ years", "3+ years managing", "hire and onboard", "manage external agencies", "lead and develop the", "coach, and develop", "direct enterprise"],
+          },
+        },
+      ];
+
+      const QUOTE_PILLARS = [
+        {
+          id: "ownership",
+          label: "Core Mandate",
+          terms: ["own", "lead", "spearhead", "drive", "shape", "architect", "establish", "build from", "ground up", "responsible for", "oversee", "champion", "direct"],
+        },
+        {
+          id: "craft",
+          label: "Day-to-Day Craft",
+          terms: ["create", "develop", "design", "prototype", "write", "author", "deliver", "deploy", "execute", "map", "translate", "analyze", "scope", "launch", "campaigns", "workflows", "demos", "briefs", "tutorials"],
+        },
+        {
+          id: "collab",
+          label: "Stakeholders",
+          terms: ["partner", "collaborate", "work alongside", "work closely", "cross-functional", "executives", "c-level", "founders", "customers", "clients", "engineering", "product", "sales", "agencies", "stakeholders"],
+        },
+        {
+          id: "tools",
+          label: "AI / Tools / Domain",
+          terms: ["ai", "llm", "claude", "agent", "prompt", "figma", "adobe", "hubspot", "sql", "python", "data", "analytics", "financial model", "sow", "m&a", "robotics", "autonomous", "research", "trends"],
+        },
+        {
+          id: "bar",
+          label: "Experience Bar",
+          terms: ["years of", "year of", "experience in", "experience with", "portfolio", "background in", "bachelor", "degree", "track record", "fluency in", "proven", "demonstrated", "managing a team"],
+        },
+        {
+          id: "rhythm",
+          label: "Rhythm & Pace",
+          terms: ["days/week", "days a week", "days per week", "in-person", "in-office", "on-site", "onsite", "remote", "hybrid", "travel", "hours", "hrs", "ambiguity", "gray area", "fast-paced", "pace", "lifting", "monday", "thursday", "startup", "site visits", "on site with"],
+        },
+      ];
+
+      const STOP_WORDS = new Set([
+        "the", "and", "for", "with", "that", "this", "from", "into", "your", "you", "our", "are", "will",
+        "have", "has", "not", "but", "all", "can", "who", "more", "what", "how", "when", "where", "they",
+        "their", "them", "about", "across", "through", "including", "such", "help", "work", "working", "role",
+        "team", "teams", "experience", "ability", "strong", "new", "make", "need", "also", "other", "well",
+        "most", "some", "over", "each", "both", "than", "then", "very", "just", "like", "using", "used",
+        "based", "related", "relevant", "high", "real", "best", "ensure", "support", "business", "company",
+      ]);
 
       // 20 Holistic Starter Jobs (verbatim JD quotes, no visa/sponsorship lines)
       const STARTER_STAGE1_JOBS = [
@@ -829,9 +953,9 @@
 
       const state = {
         data: loadInitialData(),
-        route: "hub", // "hub" | "stage1" | "stage2" | "stage3"
-        subView: "jobs", // "jobs" | "saved" | "green" | "red" | "analysis"
-        quoteMode: "themes", // "themes" | "ranked"
+        route: "hub",
+        subView: "jobs",
+        quoteMode: "themes",
         search: "",
         domainFilter: "All",
         stageBucketFilter: "All",
@@ -839,8 +963,8 @@
         bayAreaOnly: false,
         showEmptySlots: true,
         expandedSlots: {},
+        highlightedSlotIdx: null,
         mobileSidebarOpen: false,
-        drawerSlotIdx: null,
         modalSlotIdx: null,
         modalDraft: null,
         modalFetching: false,
@@ -877,7 +1001,7 @@
         el.textContent = msg;
         el.classList.remove("hidden");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.add("hidden"), 2800);
+        toastTimer = setTimeout(() => el.classList.add("hidden"), 3000);
       }
 
       function copyClipboard(text, message) {
@@ -898,7 +1022,9 @@
         return `<svg class="w-4 h-4 text-zinc-400 hover:text-rose-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>`;
       }
 
-      // --- Analytics & Signal Extraction Helpers ---
+      // =========================================================================
+      // 1. NUANCED CONTRASTIVE AI ANALYSIS ENGINE
+      // =========================================================================
       function getStageStats(stageId) {
         const cfg = STAGE_CONFIG[stageId];
         const st = state.data[stageId];
@@ -967,6 +1093,7 @@
                 company: job.company,
                 role: job.role,
                 domain: job.domain,
+                workMode: job.workMode,
                 location: job.location,
                 themeId: theme.id,
                 themeTitle: theme.title,
@@ -994,6 +1121,9 @@
                 text,
                 company: job.company,
                 role: job.role,
+                domain: job.domain,
+                workMode: job.workMode,
+                location: job.location,
                 themeId: theme.id,
                 themeTitle: theme.title,
               });
@@ -1020,12 +1150,299 @@
           .slice(0, 6);
       }
 
+      function tokenizeForContrast(text) {
+        return String(text || "")
+          .toLowerCase()
+          .replace(/[^a-z0-9%+\-\s]/g, " ")
+          .split(/\s+/)
+          .filter((w) => w.length >= 3 && !STOP_WORDS.has(w) && !/^\d+$/.test(w));
+      }
+
+      function extractDistinctiveTerms(targetItems, otherItems, maxTerms = 5) {
+        const countMap = (list) => {
+          const map = {};
+          list.forEach((item) => {
+            const toks = tokenizeForContrast(item.text);
+            const seen = new Set();
+            for (let i = 0; i < toks.length; i += 1) {
+              const uni = toks[i];
+              if (!seen.has(uni)) {
+                seen.add(uni);
+                map[uni] = (map[uni] || 0) + 1;
+              }
+              if (i < toks.length - 1) {
+                const bi = `${toks[i]} ${toks[i + 1]}`;
+                if (!seen.has(bi)) {
+                  seen.add(bi);
+                  map[bi] = (map[bi] || 0) + 1.35;
+                }
+              }
+            }
+          });
+          return map;
+        };
+
+        const tMap = countMap(targetItems);
+        const oMap = countMap(otherItems);
+        const scored = [];
+
+        Object.entries(tMap).forEach(([term, tCount]) => {
+          const oCount = oMap[term] || 0;
+          const diffScore = tCount / (targetItems.length || 1) - (oCount / (otherItems.length || 1)) * 1.4;
+          if (diffScore > 0.08 && ((tCount >= 1 && oCount === 0) || tCount > oCount)) {
+            scored.push({ term, score: diffScore * (1 + Math.min(tCount, 4) * 0.25), isBi: term.includes(" ") });
+          }
+        });
+
+        scored.sort((a, b) => b.score - a.score || Number(b.isBi) - Number(a.isBi));
+        const chosen = [];
+        for (const cand of scored) {
+          if (chosen.length >= maxTerms) break;
+          if (chosen.some((c) => c.includes(cand.term) || cand.term.includes(c))) continue;
+          chosen.push(cand.term);
+        }
+        return chosen;
+      }
+
+      function buildNuancedAnalysis(stageId) {
+        const st = state.data[stageId];
+        const greenItems = collectBucketQuotes(stageId, "Green");
+        const redItems = collectBucketQuotes(stageId, "Red");
+        const unselectedItems = collectUnselectedQuotes(stageId);
+
+        const axisInsights = NUANCE_AXES.map((axis) => {
+          const stats = {
+            gA: 0, gB: 0, rA: 0, rB: 0, uA: 0, uB: 0,
+            gATerms: new Set(), gBTerms: new Set(), rATerms: new Set(), rBTerms: new Set(),
+          };
+          const scan = (items, prefix) => {
+            items.forEach((it) => {
+              const qLow = it.text.toLowerCase();
+              const aM = axis.sideA.terms.filter((t) => qLow.includes(t));
+              const bM = axis.sideB.terms.filter((t) => qLow.includes(t));
+              if (aM.length) {
+                stats[prefix + "A"] += 1;
+                if (stats[prefix + "ATerms"]) aM.forEach((x) => stats[prefix + "ATerms"].add(x));
+              }
+              if (bM.length) {
+                stats[prefix + "B"] += 1;
+                if (stats[prefix + "BTerms"]) bM.forEach((x) => stats[prefix + "BTerms"].add(x));
+              }
+            });
+          };
+          scan(greenItems, "g");
+          scan(redItems, "r");
+          scan(unselectedItems, "u");
+
+          const taggedTotal = stats.gA + stats.gB + stats.rA + stats.rB;
+          const netA = (stats.gA - stats.rA) + (stats.rB - stats.gB);
+          let verdict = "";
+          let direction = "neutral";
+
+          if (taggedTotal > 0) {
+            if (netA >= 1 && (stats.gA > 0 || stats.rB > 0)) {
+              direction = "A";
+              verdict =
+                stats.gA > 0 && stats.rB > 0
+                  ? `Clear contrast: you like ${axis.sideA.short}, and pull back on ${axis.sideB.short}.`
+                  : stats.rB > 0
+                    ? `Watchout signal: you're flagging ${axis.sideB.short} as Red — favor ${axis.sideA.short}.`
+                    : `Pull signal: you're gravitating toward ${axis.sideA.short}.`;
+            } else if (netA <= -1 && (stats.gB > 0 || stats.rA > 0)) {
+              direction = "B";
+              verdict =
+                stats.gB > 0 && stats.rA > 0
+                  ? `Clear contrast: you lean toward ${axis.sideB.short} over ${axis.sideA.short}.`
+                  : stats.rA > 0
+                    ? `Watchout signal: you're pushing back on ${axis.sideA.short}.`
+                    : `Pull signal: you're actively drawn to ${axis.sideB.short}.`;
+            } else {
+              direction = "split";
+              verdict = `Mixed signal across both sides — look closely at exact wording & role context.`;
+            }
+          }
+
+          return { axis, stats, taggedTotal, netA, direction, verdict };
+        }).filter((a) => a.taggedTotal > 0);
+
+        axisInsights.sort((a, b) => Math.abs(b.netA) - Math.abs(a.netA) || b.taggedTotal - a.taggedTotal);
+
+        const splitTopics = [];
+        THEME_TAXONOMY.forEach((theme) => {
+          const gInTopic = greenItems.filter((i) => i.themeId === theme.id);
+          const rInTopic = redItems.filter((i) => i.themeId === theme.id);
+          if (gInTopic.length > 0 && rInTopic.length > 0) {
+            const greenFlavors = [];
+            const redFlavors = [];
+            NUANCE_AXES.forEach((axis) => {
+              const gA = gInTopic.filter((i) => axis.sideA.terms.some((t) => i.text.toLowerCase().includes(t))).length;
+              const gB = gInTopic.filter((i) => axis.sideB.terms.some((t) => i.text.toLowerCase().includes(t))).length;
+              const rA = rInTopic.filter((i) => axis.sideA.terms.some((t) => i.text.toLowerCase().includes(t))).length;
+              const rB = rInTopic.filter((i) => axis.sideB.terms.some((t) => i.text.toLowerCase().includes(t))).length;
+              if (gA > rA && rB >= gB && (gA > 0 || rB > 0)) {
+                greenFlavors.push(axis.sideA.label);
+                if (rB > 0) redFlavors.push(axis.sideB.label);
+              } else if (gB > rB && rA >= gA && (gB > 0 || rA > 0)) {
+                greenFlavors.push(axis.sideB.label);
+                if (rA > 0) redFlavors.push(axis.sideA.label);
+              } else {
+                if (rB > gB) redFlavors.push(axis.sideB.label);
+                if (rA > gA) redFlavors.push(axis.sideA.label);
+                if (gA > rA) greenFlavors.push(axis.sideA.label);
+                if (gB > rB) greenFlavors.push(axis.sideB.label);
+              }
+            });
+
+            const gModes = gInTopic.map((i) => i.workMode);
+            const rModes = rInTopic.map((i) => i.workMode);
+            const gOnline = gModes.filter((m) => m === "Remote" || m === "Hybrid" || m === "Flexible").length;
+            const rOnsite = rModes.filter((m) => m === "On-site").length;
+            if (gOnline > 0 && rOnsite > 0 && !greenFlavors.includes("Online / Remote / Hybrid")) {
+              greenFlavors.push("Remote / Hybrid Setup");
+              redFlavors.push("On-Site Setup");
+            }
+
+            const gUniqueWords = extractDistinctiveTerms(gInTopic, rInTopic, 4);
+            const rUniqueWords = extractDistinctiveTerms(rInTopic, gInTopic, 4);
+
+            const cleanGreen = Array.from(new Set(greenFlavors)).slice(0, 3);
+            const cleanRed = Array.from(new Set(redFlavors)).slice(0, 3);
+
+            const summaryLine =
+              cleanGreen.length && cleanRed.length
+                ? `You aren't rejecting ${theme.title} overall — you like it when it involves ${cleanGreen[0].toLowerCase()}, and resist it when it involves ${cleanRed[0].toLowerCase()}.`
+                : `You have both Green (${gInTopic.length}) and Red (${rInTopic.length}) quotes inside ${theme.title} — the difference comes down to specific wording (${gUniqueWords.slice(0, 2).join(", ") || "scope"} vs. ${rUniqueWords.slice(0, 2).join(", ") || "constraints"}).`;
+
+            splitTopics.push({
+              themeId: theme.id,
+              themeTitle: theme.title,
+              greenQuotes: gInTopic,
+              redQuotes: rInTopic,
+              greenFlavors: cleanGreen,
+              redFlavors: cleanRed,
+              gUniqueWords,
+              rUniqueWords,
+              summaryLine,
+            });
+          }
+        });
+
+        const mixedJobs = [];
+        st.slots.forEach((job, slotIdx) => {
+          if (!job) return;
+          const map = st.quoteTags[slotIdx] || {};
+          const gQ = [];
+          const rQ = [];
+          (job.highlights || []).forEach((text, qIdx) => {
+            if (map[qIdx] === "Green") gQ.push({ qIdx, text });
+            if (map[qIdx] === "Red") rQ.push({ qIdx, text });
+          });
+          if (gQ.length > 0 && rQ.length > 0) {
+            mixedJobs.push({
+              slotIdx,
+              company: job.company,
+              role: job.role,
+              workMode: job.workMode,
+              location: job.location,
+              green: gQ,
+              red: rQ,
+            });
+          }
+        });
+
+        const greenDistinctive = extractDistinctiveTerms(greenItems, redItems, 6);
+        const redDistinctive = extractDistinctiveTerms(redItems, greenItems, 6);
+
+        const hiddenGems = [];
+        const quietWatchouts = [];
+        if (greenItems.length > 0 || redItems.length > 0) {
+          unselectedItems.forEach((u) => {
+            const uLow = u.text.toLowerCase();
+            let gemScore = 0;
+            let warnScore = 0;
+            const gemReasons = [];
+            const warnReasons = [];
+
+            axisInsights.forEach((ai) => {
+              const hitA = ai.axis.sideA.terms.find((t) => uLow.includes(t));
+              const hitB = ai.axis.sideB.terms.find((t) => uLow.includes(t));
+              if (ai.direction === "A") {
+                if (hitA) {
+                  gemScore += 2;
+                  gemReasons.push(ai.axis.sideA.label);
+                }
+                if (hitB) {
+                  warnScore += 2;
+                  warnReasons.push(ai.axis.sideB.label);
+                }
+              } else if (ai.direction === "B") {
+                if (hitB) {
+                  gemScore += 2;
+                  gemReasons.push(ai.axis.sideB.label);
+                }
+                if (hitA) {
+                  warnScore += 2;
+                  warnReasons.push(ai.axis.sideA.label);
+                }
+              }
+            });
+
+            greenDistinctive.forEach((w) => {
+              if (uLow.includes(w)) {
+                gemScore += 1.2;
+                gemReasons.push(`"${w}"`);
+              }
+            });
+            redDistinctive.forEach((w) => {
+              if (uLow.includes(w)) {
+                warnScore += 1.2;
+                warnReasons.push(`"${w}"`);
+              }
+            });
+
+            if (gemScore >= 2 && gemScore > warnScore) {
+              hiddenGems.push({ ...u, score: gemScore, reason: Array.from(new Set(gemReasons)).slice(0, 2).join(" · ") });
+            } else if (warnScore >= 2 && warnScore > gemScore) {
+              quietWatchouts.push({ ...u, score: warnScore, reason: Array.from(new Set(warnReasons)).slice(0, 2).join(" · ") });
+            }
+          });
+        }
+
+        hiddenGems.sort((a, b) => b.score - a.score);
+        quietWatchouts.sort((a, b) => b.score - a.score);
+
+        let headlineNuance = "";
+        if (splitTopics.length > 0) {
+          headlineNuance = splitTopics[0].summaryLine;
+        } else if (axisInsights.length > 0) {
+          const topA = axisInsights[0];
+          const topB = axisInsights[1];
+          headlineNuance = `${topA.verdict}${topB ? " " + topB.verdict : ""}`;
+        } else if (greenItems.length > 0 || redItems.length > 0) {
+          headlineNuance = `Early signal detected across ${greenItems.length} Green and ${redItems.length} Red quotes. Tag a few contrasting quotes across similar roles to unlock split-topic nuance detection.`;
+        } else {
+          headlineNuance = `Tag quotes ✓ Green and ✕ Red on similar roles — this radar will automatically pinpoint the subtle details separating roles you love from roles you pass on.`;
+        }
+
+        return {
+          axisInsights,
+          splitTopics,
+          mixedJobs,
+          greenDistinctive,
+          redDistinctive,
+          hiddenGems: hiddenGems.slice(0, 4),
+          quietWatchouts: quietWatchouts.slice(0, 4),
+          headlineNuance,
+        };
+      }
+
       function extractActionPlanFromNotes(stageId) {
         const cfg = STAGE_CONFIG[stageId];
         const st = state.data[stageId];
         const rawNotes = (st.notes || "").trim();
         const greenItems = collectBucketQuotes(stageId, "Green");
         const redItems = collectBucketQuotes(stageId, "Red");
+        const nuance = buildNuancedAnalysis(stageId);
 
         const focusSignals = [];
         const avoidSignals = [];
@@ -1033,17 +1450,17 @@
 
         const focusLexicon = [
           { label: "Customer Deployment / FDE", terms: ["deployment", "forward deployed", "fde", "customer deployment", "scoping", "sow"] },
+          { label: "Online / Remote Delivery", terms: ["online deployment", "remote", "virtual", "hybrid", "3 days", "flexible"] },
           { label: "Strategic PMM & Storytelling", terms: ["pmm", "product marketing", "brand", "storytelling", "narrative", "creative", "positioning", "messaging"] },
           { label: "BizOps & Founder Strategy", terms: ["bizops", "strategy", "operations", "chief of staff", "venture", "moonshot", "generalist"] },
           { label: "Robotics & Physical AI", terms: ["robotics", "physical ai", "autonomous", "hardware", "embodied", "mobility"] },
           { label: "Hands-On AI & Prototyping", terms: ["claude", "prototype", "prototyping", "agents", "llm", "ai-native", "workflow"] },
           { label: "Bay Area Focus", terms: ["bay area", "san francisco", "sf", "foster city", "mountain view", "redwood city", "oakland"] },
-          { label: "Hybrid / Remote Flexibility", terms: ["hybrid", "remote", "flexible", "3 days", "32 hrs"] },
           { label: "Senior Comp ($150K+)", terms: ["150k", "160k", "170k", "180k", "200k", "senior", "manager", "staff"] },
         ];
 
         const avoidLexicon = [
-          { label: "Heavy Travel (50%+)", terms: ["avoid travel", "no travel", "50%", "75%", "heavy travel", "too much travel"] },
+          { label: "On-Site Client Visits / Travel", terms: ["avoid travel", "no travel", "50%", "75%", "heavy travel", "site visits", "on-site deployment", "onsite deployment", "client site"] },
           { label: "5-Day On-Site / Physical Ops", terms: ["5 days", "5-day", "no on-site", "avoid on-site", "lifting", "cleaning", "hospitality"] },
           { label: "Strict Banking / Quota Sales", terms: ["no sales", "avoid sales", "investment banking", "quota", "cold outreach"] },
           { label: "Relocation Outside Bay Area", terms: ["no relocation", "stay in bay area", "avoid ann arbor", "avoid austin", "outside bay area"] },
@@ -1064,7 +1481,7 @@
           }
         });
 
-        const focusRegex = /(?:focus on|prioritize|target|look for|aim for|want)\s+([^.,;\n]{3,48})/gi;
+        const focusRegex = /(?:focus on|prioritize|target|look for|aim for|want|prefer)\s+([^.,;\n]{3,52})/gi;
         let m;
         while ((m = focusRegex.exec(rawNotes)) !== null) {
           const phrase = m[1].trim();
@@ -1078,7 +1495,7 @@
           }
         }
 
-        const avoidRegex = /(?:avoid|skip|no more|cut|exclude|less)\s+([^.,;\n]{3,45})/gi;
+        const avoidRegex = /(?:avoid|skip|no more|cut|exclude|less|don't want|do not want)\s+([^.,;\n]{3,48})/gi;
         while ((m = avoidRegex.exec(rawNotes)) !== null) {
           const phrase = m[1].trim();
           if (phrase && !avoidSignals.some((a) => a.toLowerCase() === phrase.toLowerCase())) {
@@ -1093,38 +1510,40 @@
           ? `Your ${cfg.shortTitle} direction prioritizes ${
               focusSignals.length ? focusSignals.slice(0, 3).join(", ") : "roles aligned with your written criteria"
             }${avoidSignals.length ? `, while filtering out ${avoidSignals.slice(0, 2).join(" & ")}` : ""}.`
-          : greenThemes.length
-            ? `Based on your ${greenItems.length} Green quotes, you gravitate toward ${greenThemes
-                .slice(0, 2)
-                .map((t) => t.title)
-                .join(" and ")}. Add notes below to lock in a crisp action plan.`
-            : `Add notes or tag Green & Red quotes to generate a tailored ${cfg.shortTitle} action plan.`;
+          : nuance.splitTopics.length
+            ? nuance.splitTopics[0].summaryLine
+            : greenThemes.length
+              ? `Based on your ${greenItems.length} Green quotes, you gravitate toward ${greenThemes
+                  .slice(0, 2)
+                  .map((t) => t.title)
+                  .join(" and ")}. Add notes below to lock in your exact nuance rules.`
+              : `Add notes or tag Green & Red quotes to generate a tailored ${cfg.shortTitle} action plan.`;
 
         const steps = [];
         if (stageId === "stage1") {
-          steps.push("Tag at least 1–2 Green and Red verbatim quotes across your 20 Discovery roles.");
-          steps.push("Heart (♥) the 8–15 roles that feel closest to your genuine interests.");
-          steps.push("Summarize your biggest takeaways in Notes below, then pull them into Stage 2 · Refinement.");
+          steps.push("Tag both ✓ Green and ✕ Red quotes inside similar roles to expose the exact micro-differences.");
+          steps.push("Review the Nuance Radar above to verify which quiet details actually separate your top roles.");
+          steps.push("Capture those specific rules in Notes below, then import them into Stage 2 · Refinement.");
         } else if (stageId === "stage2") {
           steps.push(
             focusSignals.length
-              ? `Fill your 15 Refinement slots with roles centered on: ${focusSignals.slice(0, 3).join(", ")}.`
-              : "Pull your top hearted roles from Discovery or paste fresh JDs into the 15 empty + slots."
+              ? `Fill your 15 Refinement slots with roles matching: ${focusSignals.slice(0, 3).join(", ")}.`
+              : "Pull your strongest roles from Discovery or paste fresh JDs into the 15 empty + slots."
           );
           steps.push(
             avoidSignals.length
-              ? `Screen out any role triggering your guardrails: ${avoidSignals.slice(0, 2).join(", ")}.`
-              : "Use Red quotes to quickly eliminate scope, pace, or location mismatches."
+              ? `Screen out roles triggering your nuance guardrails: ${avoidSignals.slice(0, 2).join(", ")}.`
+              : "Use Red quotes to separate surface-similar titles (e.g., online vs. on-site delivery)."
           );
-          steps.push("Capture sharper role criteria in Notes to narrow down to your final 12 applications.");
+          steps.push("Check your Mixed-Signal Jobs above before promoting your final 12 into Application.");
         } else {
           steps.push(
             focusSignals.length
               ? `Lock in 12 high-conviction roles aligned with: ${focusSignals.slice(0, 3).join(", ")}.`
               : "Promote your strongest Refinement roles into these 12 Application slots."
           );
-          steps.push("Review Green quotes per role to pull exact language into your tailored resume & outreach.");
-          steps.push("Check every Red quote before applying so you prepare smart questions for hiring managers.");
+          steps.push("Mirror your Green quote phrasing directly in your resume bullets and outreach notes.");
+          steps.push("Turn every Red quote into a sharp discovery question for your first recruiter or hiring manager call.");
         }
 
         return {
@@ -1145,128 +1564,417 @@
         return plan.matchTokens.some((tok) => tok.length >= 3 && hay.includes(tok));
       }
 
-      // --- Auto-Extract Job Metadata & 6 Holistic Verbatim Quotes ---
+      // =========================================================================
+      // 2. SMART MULTI-SIGNAL JD PARSER
+      // =========================================================================
+      const ROLE_NOUNS = [
+        "engineer", "manager", "director", "strategist", "associate", "specialist", "lead", "head",
+        "vp", "vice president", "president", "chief of staff", "consultant", "analyst", "designer",
+        "partner", "architect", "coordinator", "executive", "producer", "marketer",
+        "pmm", "product marketing", "operations", "bizops", "innovator", "scientist", "researcher",
+        "developer", "recruiter", "representative", "advisor", "counsel", "controller", "planner",
+        "editor", "writer", "copywriter", "generalist", "fellow", "intern", "internship", "founder",
+        "evangelist", "advocate", "owner", "operator", "administrator", "enablement", "deployment",
+        "storytelling", "growth", "account executive", "account manager", "customer success",
+      ];
+
+      const NOISE_LINE_REGEX =
+        /^(skip to|sign in|log in|login|sign up|apply now|apply for this|easy apply|save|saved|share|print|report|back to|view all|all jobs|careers|home|menu|search|filter|cookies?|privacy|terms|show more|show less|see more|see less|promoted|reposted|posted \d|over \d+ applicants|\d+ applicants|matches your|see how you compare|meet the hiring|people you can reach|about the job|job description|overview|description|highlights|summary|requirements|qualifications|responsibilities|what you'll do|what you will do|who you are|about us|about the role|benefits|perks|compensation|salary|location|work type|employment type|department|team|full-time|part-time|contract|on-site|hybrid|remote|united states|url source:|markdown content:|published time:|warning:|powered by)/i;
+
+      const GENERIC_COMPANY_WORDS = new Set([
+        "linkedin", "indeed", "glassdoor", "greenhouse", "lever", "ashby", "ashbyhq", "workday",
+        "myworkdayjobs", "simplify", "wellfound", "ycombinator", "workatastartup", "builtin",
+        "ziprecruiter", "monster", "dice", "smartrecruiters", "icims", "bamboohr", "jobvite",
+        "careers", "jobs", "apply", "job", "boards", "talent", "talents", "hire", "hiring", "www",
+      ]);
+
+      function titleCaseSmart(str) {
+        const clean = String(str || "").replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim();
+        if (!clean) return "";
+        if (clean.length <= 3 && clean === clean.toUpperCase()) return clean;
+        return clean
+          .split(" ")
+          .map((w) => {
+            if (/^(ai|ml|gtm|pmm|hrbp|vp|us|uk|na|ogc|b2b|b2c|ui|ux|pr|seo)$/i.test(w)) return w.toUpperCase();
+            if (/^[A-Z][a-z]+[A-Z]/.test(w)) return w;
+            return w.charAt(0).toUpperCase() + w.slice(1);
+          })
+          .join(" ");
+      }
+
+      function stripMarkdownInline(s) {
+        return String(s || "")
+          .replace(/!\[[^\]]*\]\([^)]+\)/g, " ")
+          .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+          .replace(/[`*_~]+/g, "")
+          .replace(/^#+\s*/, "")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function extractCompanyFromUrl(urlInput) {
+        const clean = safeUrl(urlInput);
+        if (!clean) return "";
+        try {
+          const u = new URL(clean);
+          const host = u.hostname.replace(/^www\./i, "").toLowerCase();
+          const hostParts = host.split(".");
+          const pathParts = u.pathname.split("/").filter(Boolean);
+
+          if (host.includes("myworkdayjobs") && hostParts[0] && !GENERIC_COMPANY_WORDS.has(hostParts[0])) {
+            return titleCaseSmart(hostParts[0]);
+          }
+          if (
+            host.includes("ashbyhq") ||
+            host.includes("greenhouse") ||
+            host.includes("lever.co") ||
+            host.includes("smartrecruiters") ||
+            host.includes("workable") ||
+            host.includes("jobvite")
+          ) {
+            const slug = pathParts.find((p) => !["jobs", "boards", "en-us", "careers", "p", "embed", "v1"].includes(p.toLowerCase()));
+            if (slug && !/^\d+$/.test(slug) && slug.length < 36) return titleCaseSmart(slug);
+          }
+          const compIdx = pathParts.findIndex((p) => ["company", "companies", "c", "org"].includes(p.toLowerCase()));
+          if (compIdx >= 0 && pathParts[compIdx + 1]) {
+            return titleCaseSmart(pathParts[compIdx + 1]);
+          }
+          const meaningfulHost = hostParts.find((p) => !GENERIC_COMPANY_WORDS.has(p) && !["com", "io", "ai", "co", "org", "net", "app", "website", "dev", "tech"].includes(p));
+          if (meaningfulHost) return titleCaseSmart(meaningfulHost);
+        } catch (e) {}
+        return "";
+      }
+
+      function scoreRoleTitleCandidate(line) {
+        const clean = line.replace(/^[-•*▪︎]\s*/, "").trim();
+        if (clean.length < 4 || clean.length > 92) return -99;
+        if (NOISE_LINE_REGEX.test(clean)) return -99;
+        if (/https?:\/\//i.test(clean) || /@.*\./.test(clean)) return -99;
+        if (/[.!?]$/.test(clean) && clean.split(/\s+/).length > 7) return -50;
+        if (/\$[\d,]+/.test(clean)) return -30;
+        const words = clean.split(/\s+/);
+        if (words.length > 12) return -40;
+
+        const low = clean.toLowerCase();
+        let score = 0;
+        ROLE_NOUNS.forEach((rn) => {
+          if (low.includes(rn)) score += 6;
+        });
+        if (/^(senior|sr\.?|staff|principal|lead|junior|jr\.?|associate|group|global|head of|vp of|director of|manager of|forward deployed|ai |product |brand |business |creative |people |account )/i.test(clean)) {
+          score += 5;
+        }
+        if (words.length >= 2 && words.length <= 7) score += 3;
+        if (/^[A-Z]/.test(clean)) score += 1;
+        return score;
+      }
+
+      function cleanRoleString(raw) {
+        let s = stripMarkdownInline(raw || "");
+        s = s.replace(/^(?:job application for|apply for|hiring:?|open role:?|position:?|role:?|job title:?)\s+/i, "");
+        s = s.replace(/\s+[|\-–—]\s+(?:san francisco|new york|nyc|remote|hybrid|on-site|austin|seattle|boston|mountain view|foster city|sunnyvale|redwood city|oakland|san jose|london|united states|us remote|ca|ny|tx)\b.*$/i, "");
+        s = s.replace(/\s*\((?:full[- ]?time|part[- ]?time|remote|hybrid|on-?site)\)\s*$/i, "");
+        return s.trim();
+      }
+
+      function jaccardSimilarity(a, b) {
+        const setA = new Set(tokenizeForContrast(a));
+        const setB = new Set(tokenizeForContrast(b));
+        if (!setA.size || !setB.size) return 0;
+        let inter = 0;
+        setA.forEach((w) => {
+          if (setB.has(w)) inter += 1;
+        });
+        return inter / (setA.size + setB.size - inter);
+      }
+
       function parseJobFromText(rawText, urlInput) {
-        const text = String(rawText || "").replace(/\r/g, "\n").trim();
+        const raw = String(rawText || "").replace(/\r/g, "\n").trim();
         const url = String(urlInput || "").trim();
-        const lines = text
+
+        let jinaTitle = "";
+        const jinaTitleMatch = raw.match(/^Title:\s*(.+)$/im);
+        if (jinaTitleMatch) jinaTitle = stripMarkdownInline(jinaTitleMatch[1]);
+
+        let bodyText = raw;
+        const mdContentIdx = bodyText.indexOf("Markdown Content:");
+        if (mdContentIdx >= 0) {
+          bodyText = bodyText.slice(mdContentIdx + "Markdown Content:".length);
+        }
+
+        const rawLines = bodyText
           .split("\n")
-          .map((l) => l.trim())
-          .filter(Boolean);
+          .map((l) => stripMarkdownInline(l))
+          .filter((l) => l.length > 0 && !/^[-=_]{3,}$/.test(l));
+
+        const cleanLines = rawLines.filter((l) => !NOISE_LINE_REGEX.test(l) && !/^https?:\/\//i.test(l));
+        const fullCleanText = cleanLines.join("\n");
+        const lower = fullCleanText.toLowerCase();
 
         let company = "";
-        if (url) {
-          try {
-            const u = new URL(safeUrl(url));
-            const hostParts = u.hostname.replace(/^www\./, "").split(".");
-            const pathParts = u.pathname.split("/").filter(Boolean);
-            if (["ashbyhq", "greenhouse", "lever", "simplify", "workday", "myworkdayjobs"].includes(hostParts[0]) || ["boards", "jobs"].includes(hostParts[0])) {
-              const slug = pathParts[0] || hostParts[1] || "";
-              company = slug.replace(/[-_]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
-            } else {
-              company = hostParts[0].replace(/[-_]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
-            }
-          } catch (e) {}
-        }
-
         let role = "";
-        if (lines.length) {
-          const titleLine = lines.find(
-            (l) =>
-              l.length >= 4 &&
-              l.length <= 85 &&
-              !/^(about|overview|apply|location|compensation|benefits|http|skip to)/i.test(l)
-          );
-          role = titleLine || lines[0].slice(0, 80);
-          if (!company) {
-            const atMatch = text.match(/(?:at|join|about)\s+([A-Z][A-Za-z0-9&.\- ]{1,32})/);
-            company = atMatch ? atMatch[1].trim() : lines[1] && lines[1].length < 40 ? lines[1] : "New Company";
+        const urlCompany = extractCompanyFromUrl(url);
+
+        const explicitRole = raw.match(/^(?:Job Title|Role|Position|Title)\s*[:\-]\s*(.+)$/im);
+        const explicitComp = raw.match(/^(?:Company|Organization|Employer)\s*[:\-]\s*(.+)$/im);
+        if (explicitComp) company = stripMarkdownInline(explicitComp[1]).slice(0, 50);
+
+        const titleCandidates = [];
+        if (jinaTitle) titleCandidates.push(jinaTitle);
+        if (explicitRole && !/^Title:/i.test(explicitRole[0])) titleCandidates.push(stripMarkdownInline(explicitRole[1]));
+        rawLines.slice(0, 10).forEach((l) => {
+          if (l.length >= 5 && l.length <= 105 && !NOISE_LINE_REGEX.test(l)) titleCandidates.push(l);
+        });
+
+        for (const cand of titleCandidates) {
+          const atMatch = cand.match(/^(?:Job Application for\s+)?(.{4,75}?)\s+(?:at|@)\s+([A-Z][A-Za-z0-9&.,'()\- ]{1,42}?)(?:\s*[|\-–—].*)?$/);
+          if (atMatch && scoreRoleTitleCandidate(atMatch[1]) >= 4) {
+            if (!role) role = cleanRoleString(atMatch[1]);
+            const cName = atMatch[2].trim();
+            if (!company && !GENERIC_COMPANY_WORDS.has(cName.toLowerCase())) company = cName;
+            break;
           }
-        } else if (url) {
-          role = "Imported Role (Edit Title)";
-          if (!company) company = "New Company";
+          const sepParts = cand.split(/\s+[|·•]\s+|\s+[–—-]\s+/).map((p) => p.trim()).filter(Boolean);
+          if (sepParts.length >= 2) {
+            const p0 = sepParts[0];
+            const p1 = sepParts[1];
+            const s0 = scoreRoleTitleCandidate(p0);
+            const s1 = scoreRoleTitleCandidate(p1);
+            const p0Generic = GENERIC_COMPANY_WORDS.has(p0.toLowerCase());
+            const p1Generic = GENERIC_COMPANY_WORDS.has(p1.toLowerCase());
+
+            if (s0 >= 5 && !p1Generic && p1.length <= 36 && s1 < s0) {
+              if (!role) role = cleanRoleString(p0);
+              if (!company && !/^(san francisco|new york|remote|hybrid|careers|jobs|united states)/i.test(p1)) company = p1;
+              break;
+            } else if (s1 >= 5 && !p0Generic && p0.length <= 36 && s0 < s1) {
+              if (!role) role = cleanRoleString(p1);
+              if (!company && !/^(san francisco|new york|remote|hybrid|careers|jobs|united states)/i.test(p0)) company = p0;
+              break;
+            }
+          }
         }
 
-        const compMatch = text.match(/\$[\d,]+(?:\.\d+)?[kK]?\s*(?:[-–—to]+\s*\$?[\d,]+(?:\.\d+)?[kK]?)?(?:\s*(?:\/yr|per year|annually|\/mo|base))?/i);
-        const comp = compMatch ? compMatch[0].trim() : "Not listed";
+        if (!role && cleanLines.length) {
+          let bestRole = "";
+          let bestScore = -1;
+          cleanLines.slice(0, 18).forEach((line, idx) => {
+            const sc = scoreRoleTitleCandidate(line) - idx * 0.25;
+            if (sc > bestScore) {
+              bestScore = sc;
+              bestRole = line;
+            }
+          });
+          if (bestScore >= 2) role = cleanRoleString(bestRole);
+          else if (jinaTitle) role = cleanRoleString(jinaTitle.split(/\s+[|\-–—]\s+/)[0]);
+          else role = cleanRoleString(cleanLines[0]);
+        }
 
-        const lower = text.toLowerCase();
+        if (!company) {
+          const aboutHeading = fullCleanText.match(/(?:^|\n)About\s+([A-Z][A-Za-z0-9&.'\-]+(?:\s+[A-Z][A-Za-z0-9&.'\-]+){0,2})(?:\n|$)/);
+          if (aboutHeading && !/^(the role|the team|this role|you|us|the job|our|the position|the opportunity)$/i.test(aboutHeading[1].trim())) {
+            company = aboutHeading[1].trim();
+          }
+        }
+        if (!company) {
+          const proseCompany = fullCleanText.match(/\b(?:At|Join)\s+([A-Z][A-Za-z0-9&.'\-]+(?:\s+[A-Z][A-Za-z0-9&.'\-]+)?),?\s+(?:we|you|our|is)\b/);
+          if (proseCompany && !GENERIC_COMPANY_WORDS.has(proseCompany[1].toLowerCase()) && !/^(This|The|Our|Your|Each|Every)$/i.test(proseCompany[1])) {
+            company = proseCompany[1].trim();
+          }
+        }
+        if (!company) {
+          const isBuilding = fullCleanText.match(/(?:^|\n|\.\s+)([A-Z][A-Za-z0-9&.'\-]+(?:\s+[A-Z][A-Za-z0-9&.'\-]+)?)\s+is\s+(?:a|an|building|creating|reimagining|transforming|the\s+leading|on\s+a\s+mission|hiring)/);
+          if (isBuilding && !/^(This|The|Our|It|There|She|He|Who|What|Role|Position|Candidate|Team)$/i.test(isBuilding[1])) {
+            company = isBuilding[1].trim();
+          }
+        }
+        if (!company && role && cleanLines.length >= 2) {
+          const rIdx = cleanLines.findIndex((l) => l.toLowerCase().includes(role.toLowerCase().slice(0, 18)));
+          const neighbors = [cleanLines[rIdx - 1], cleanLines[rIdx + 1]].filter(Boolean);
+          for (const nb of neighbors) {
+            const firstSeg = nb.split(/\s*[·•|]\s*/)[0].trim();
+            if (
+              firstSeg.length >= 2 &&
+              firstSeg.length <= 34 &&
+              /^[A-Z]/.test(firstSeg) &&
+              !/[.!?]/.test(firstSeg) &&
+              scoreRoleTitleCandidate(firstSeg) < 5 &&
+              !GENERIC_COMPANY_WORDS.has(firstSeg.toLowerCase()) &&
+              !/^(san francisco|new york|remote|hybrid|on-site|full-time|united states|california)/i.test(firstSeg)
+            ) {
+              company = firstSeg;
+              break;
+            }
+          }
+        }
+        if (!company && urlCompany) company = urlCompany;
+        if (!company) company = "New Company";
+        if (!role) role = url ? "Imported Role (Edit Title)" : "New Role";
+
+        let comp = "Not listed";
+        const compPatterns = [
+          /\$\d{2,3}(?:,\d{3})+(?:\.\d{2})?\s*(?:[-–—]|to)\s*\$?\d{2,3}(?:,\d{3})+(?:\.\d{2})?(?:\s*(?:USD|per year|\/yr|annually|base|\+\s*equity|\+\s*bonus))?/i,
+          /\$\d{2,3}(?:\.\d+)?[kK]\s*(?:[-–—]|to)\s*\$?\d{2,3}(?:\.\d+)?[kK](?:\s*(?:\+\s*equity|\+\s*bonus|base|OTE))?/i,
+          /\$\d{1,3}(?:,\d{3})?\s*(?:[-–—]|to)\s*\$?\d{1,3}(?:,\d{3})?\s*(?:\/hr|per hour|\/mo|per month|monthly)/i,
+          /(?:salary|compensation|pay range|base range)[^$\n]{0,35}(\$[\d,]+(?:\.\d+)?[kK]?(?:\s*(?:[-–—]|to)\s*\$?[\d,]+(?:\.\d+)?[kK]?)?)/i,
+        ];
+        for (const pat of compPatterns) {
+          const cm = fullCleanText.match(pat);
+          if (cm) {
+            comp = (cm[1] || cm[0]).replace(/\s+/g, " ").trim();
+            comp = comp.replace(/\$(\d{2,3}),000\b/g, "$$$1K").replace(/\s*-\s*|\s+to\s+/i, "–");
+            break;
+          }
+        }
+
         let workMode = "Hybrid";
-        if (/\b100%\s*remote\b|\bfully remote\b|\bremote\b/.test(lower) && !/\bhybrid\b/.test(lower)) {
-          workMode = "Remote";
-        } else if (/\bon-site\b|\bonsite\b|\bin-person\b|\b5 days\b/.test(lower) && !/\bhybrid\b/.test(lower)) {
-          workMode = "On-site";
-        } else if (/\bflexible\b/.test(lower) && !/\bhybrid\b/.test(lower)) {
-          workMode = "Flexible";
-        }
+        const explicitHybrid = /\bhybrid\b|\b[234]\s*(?:days?\s*(?:a|per|\/)\s*week|days?\s*in[\s-]office)\b/i.test(lower);
+        const explicitOnsite = /\b5\s*days?\s*(?:a|per|\/)\s*week\b|\b100%\s*(?:on-?site|in-?person|in-?office)\b|\bin-?person role\b|\bbased on[\s-]site\b|\bon-?site\b/i.test(lower);
+        const explicitRemote = /\b100%\s*remote\b|\bfully remote\b|\bremote[\s-]first\b|\bwork from anywhere\b|\bremote\s*\(us\)|\bus remote\b|\bremote\b/i.test(lower);
 
-        const locMatch = text.match(/\b(San Francisco|Mountain View|Foster City|Redwood City|Sunnyvale|Palo Alto|San Jose|Oakland|Walnut Creek|New York|NYC|Austin|Seattle|Boston|Chicago|Los Angeles|Madison|Charlotte|Remote)(?:,\s*[A-Z]{2})?/i);
-        const location = locMatch ? locMatch[0] : workMode === "Remote" ? "US Remote" : "Location TBD";
-        const isBayArea = /san francisco|sf|bay area|mountain view|foster city|redwood city|sunnyvale|palo alto|san jose|oakland|walnut creek|menlo park/i.test(location + " " + lower.slice(0, 600));
+        if (explicitHybrid) workMode = "Hybrid";
+        else if (explicitRemote && !explicitOnsite) workMode = "Remote";
+        else if (explicitOnsite) workMode = "On-site";
+        else if (/\bflexible\b/i.test(lower)) workMode = "Flexible";
+
+        let location = "";
+        const locLabel = fullCleanText.match(/(?:^|\n)(?:Location|Office|Based in|Where)\s*[:\-]\s*([^\n]{3,60})/i);
+        if (locLabel) {
+          location = locLabel[1].split(/[|•]/)[0].trim();
+        }
+        if (!location) {
+          const cityMatch = fullCleanText.match(
+            /\b(San Francisco|Mountain View|Foster City|Redwood City|Sunnyvale|Palo Alto|Menlo Park|San Jose|Oakland|Walnut Creek|San Mateo|Santa Clara|Berkeley|New York City|New York|NYC|Brooklyn|Austin|Seattle|Boston|Cambridge|Chicago|Los Angeles|Santa Monica|Denver|Miami|Atlanta|Madison|Charlotte|Washington,?\s*DC|London|Toronto|US Remote|Bay Area)(?:,\s*[A-Z]{2})?\b/i
+          );
+          if (cityMatch) location = cityMatch[0].trim();
+        }
+        if (!location) location = workMode === "Remote" ? "US Remote" : "Location TBD";
+        const isBayArea = /san francisco|\bsf\b|bay area|mountain view|foster city|redwood city|sunnyvale|palo alto|san jose|oakland|walnut creek|menlo park|san mateo|santa clara|berkeley/i.test(
+          `${location} ${fullCleanText.slice(0, 700)}`
+        );
 
         let domain = "Other / Custom";
-        if (/robot|autonomous|physical ai|embodied|hardware|mobility|zoox|vehicle/.test(lower)) {
-          domain = "Robotics & Physical AI";
-        } else if (/forward deployed|deployment strategist|fde|agentic|llm|claude|moonshot|venture/.test(lower)) {
-          domain = "Forward-Deployed AI";
-        } else if (/brand|storytelling|creative|marketing|editorial|design|figma|arts|ballet|campaign/.test(lower)) {
-          domain = "Brand & Creative Marketing";
-        } else if (/people partner|hrbp|enablement|operations|gtm|general counsel/.test(lower)) {
-          domain = "Enterprise / GTM Ops";
-        } else if (/hospitality|member experience|workspace/.test(lower)) {
-          domain = "Workplace & Hospitality Ops";
-        }
+        const domainScores = [
+          { d: "Robotics & Physical AI", terms: ["robot", "robotics", "autonomous", "physical ai", "embodied", "hardware", "mobility", "vehicle", "zoox", "drone", "manufacturing", "humanoid"] },
+          { d: "Forward-Deployed AI", terms: ["forward deployed", "forward-deployed", "deployment strategist", "fde", "agentic", "voice ai", "llm", "claude", "moonshot", "venture", "ai deployment", "prompt engineering", "sow"] },
+          { d: "Brand & Creative Marketing", terms: ["brand", "storytelling", "creative strategist", "creative director", "marketing", "editorial", "content strategy", "figma", "campaign", "arts", "ballet", "copy", "positioning", "pmm"] },
+          { d: "Enterprise / GTM Ops", terms: ["people partner", "hrbp", "enablement", "general counsel", "revops", "gtm ops", "workforce planning", "change management", "people programs"] },
+          { d: "Workplace & Hospitality Ops", terms: ["hospitality", "member experience", "workspace", "coworking", "community manager", "front desk"] },
+        ];
+        let bestDomScore = 0;
+        domainScores.forEach((ds) => {
+          const hits = ds.terms.reduce((acc, t) => acc + (lower.includes(t) ? 1 : 0), 0);
+          if (hits > bestDomScore) {
+            bestDomScore = hits;
+            domain = ds.d;
+          }
+        });
 
         let stageBucket = "Scale-up";
-        if (/google|alphabet|snowflake|intuit|box|meta|apple|microsoft|amazon|public/.test(lower)) {
+        if (/\b(google|alphabet|snowflake|intuit|box|meta|apple|microsoft|amazon|nvidia|salesforce|adobe|uber|airbnb|stripe|publicly traded|nasdaq|nyse|fortune 500)\b/i.test(company + " " + lower.slice(0, 1200))) {
           stageBucket = "Big Tech / Public";
-        } else if (/unicorn|\$1b|billion|series d|series c|zoox|applied intuition|physical intelligence|robco/.test(lower)) {
+        } else if (/\b(unicorn|\$1b|\$2b|\$5b|\$10b|billion|series c|series d|series e|zoox|applied intuition|physical intelligence|anthropic|openai|databricks|scale ai|anduril)\b/i.test(company + " " + lower)) {
           stageBucket = "Unicorn";
-        } else if (/nonprofit|ballet|museum|arts organization/.test(lower)) {
+        } else if (/\b(nonprofit|non-profit|501\(c\)|ballet|museum|arts organization|foundation)\b/i.test(lower)) {
           stageBucket = "Arts / Nonprofit";
-        } else if (/consult|agency|fortune 500 clients/.test(lower)) {
+        } else if (/\b(consulting|consultancy|advisory firm|agency|client engagements across)\b/i.test(lower)) {
           stageBucket = "Consulting";
-        } else if (/seed|early-stage|intern|founding/.test(lower)) {
+        } else if (/\b(seed|pre-seed|series a|early-stage|founding|intern|internship)\b/i.test(role + " " + lower)) {
           stageBucket = "Startup / Early";
         }
 
-        const boilerRegex = /equal opportunity|affirmative action|visa sponsorship|sponsor|legally authorized|e-verify|race, color|sexual orientation|disability|veteran status|privacy notice|cookie policy|fair chance ordinance/i;
-        const candidates = [];
-        lines.forEach((line) => {
-          const clean = line.replace(/^[-•*▪︎\d.)]+\s*/, "").trim();
-          if (clean.length < 28 || clean.length > 220) return;
-          if (boilerRegex.test(clean)) return;
-          if (/^(http|apply now|submit|first name|last name|email|phone|resume)/i.test(clean)) return;
-          candidates.push(clean);
+        const boilerRegex =
+          /equal opportunity|affirmative action|visa sponsorship|unable to sponsor|sponsor or take over|legally authorized|e-verify|race, color|sexual orientation|gender identity|disability|veteran status|privacy notice|privacy policy|cookie policy|fair chance|medical, dental|dental and vision|401\(k\)|401k|parental leave|commuter benefits|unlimited pto|we celebrate diversity|all qualified applicants|reasonable accommodation|background check|click apply|how to apply|follow us on|subscribe to/i;
+
+        const rawCandidates = [];
+        cleanLines.forEach((line, lineIdx) => {
+          const stripped = line.replace(/^[-•*▪︎▸►●○\d.)]+\s*/, "").trim();
+          if (!stripped || stripped.length < 28) return;
+          if (stripped.toLowerCase() === role.toLowerCase() || stripped.toLowerCase() === company.toLowerCase()) return;
+
+          if (stripped.length <= 215) {
+            rawCandidates.push({ text: stripped, lineIdx });
+          } else {
+            const sentences = stripped.split(/(?<=[.!?])\s+(?=[A-Z0-9"“])/);
+            sentences.forEach((sent) => {
+              const s = sent.trim();
+              if (s.length >= 32 && s.length <= 215) {
+                rawCandidates.push({ text: s, lineIdx });
+              }
+            });
+          }
         });
 
-        const scored = candidates.map((c, idx) => {
-          const lc = c.toLowerCase();
-          let score = 1;
-          if (/own|lead|build|drive|partner|embed|prototype|strategy|story|design|deploy|manage/.test(lc)) score += 3;
-          if (/days|week|hours|travel|in-person|remote|hybrid|pace|deadlines|years of experience|portfolio/.test(lc)) score += 3;
-          if (idx < 20) score += 1;
-          return { text: c, score, idx };
+        const filteredCandidates = [];
+        rawCandidates.forEach((cand) => {
+          if (boilerRegex.test(cand.text)) return;
+          if (NOISE_LINE_REGEX.test(cand.text)) return;
+          if (/^[\d$,.\s\-–—]+$/.test(cand.text)) return;
+          if (filteredCandidates.some((existing) => jaccardSimilarity(existing.text, cand.text) > 0.65)) return;
+          filteredCandidates.push(cand);
         });
 
-        const picked = [];
-        const seen = new Set();
-        scored
-          .sort((a, b) => b.score - a.score || a.idx - b.idx)
-          .forEach((item) => {
-            if (picked.length < 6 && !seen.has(item.text.toLowerCase())) {
-              seen.add(item.text.toLowerCase());
-              picked.push(item.text);
+        const pillarAssignments = [];
+        const usedTexts = [];
+
+        QUOTE_PILLARS.forEach((pillar) => {
+          let bestCand = null;
+          let bestScore = 0;
+
+          filteredCandidates.forEach((cand) => {
+            if (usedTexts.some((u) => jaccardSimilarity(u, cand.text) > 0.55)) return;
+            const low = cand.text.toLowerCase();
+            let hits = 0;
+            pillar.terms.forEach((t) => {
+              if (low.includes(t)) hits += 3;
+            });
+            if (hits === 0) return;
+            if (cand.text.length >= 45 && cand.text.length <= 165) hits += 2;
+            if (cand.lineIdx < 2 && /is a leading|mission is to|founded in/i.test(low)) hits -= 3;
+
+            if (hits > bestScore) {
+              bestScore = hits;
+              bestCand = cand;
             }
           });
 
-        while (picked.length < 6) {
-          picked.push("");
-        }
+          if (bestCand && bestScore >= 3) {
+            usedTexts.push(bestCand.text);
+            pillarAssignments.push({ pillar: pillar.label, text: bestCand.text });
+          } else {
+            pillarAssignments.push({ pillar: pillar.label, text: "" });
+          }
+        });
+
+        const remainingScored = filteredCandidates
+          .filter((cand) => !usedTexts.some((u) => jaccardSimilarity(u, cand.text) > 0.55))
+          .map((cand) => {
+            const low = cand.text.toLowerCase();
+            let score = 0;
+            QUOTE_PILLARS.forEach((p) => {
+              p.terms.forEach((t) => {
+                if (low.includes(t)) score += 2;
+              });
+            });
+            if (cand.text.length >= 45 && cand.text.length <= 165) score += 2;
+            if (/will |you'll |own |lead |build |partner |drive |manage |create |years/i.test(low)) score += 2;
+            return { ...cand, score };
+          })
+          .sort((a, b) => b.score - a.score || a.lineIdx - b.lineIdx);
+
+        let remPtr = 0;
+        pillarAssignments.forEach((slot) => {
+          if (!slot.text && remPtr < remainingScored.length) {
+            const pick = remainingScored[remPtr++];
+            slot.text = pick.text;
+            usedTexts.push(pick.text);
+          }
+        });
+
+        const alternateQuotes = remainingScored.slice(remPtr, remPtr + 12).map((c) => c.text);
 
         return {
-          company: company || "New Company",
-          role: role || "New Role",
+          company,
+          role,
           location,
           workMode,
           domain,
@@ -1275,11 +1983,16 @@
           isBayArea,
           track: domain,
           url,
-          highlights: picked.slice(0, 6),
+          highlights: pillarAssignments.map((p) => p.text),
+          pillarLabels: pillarAssignments.map((p) => p.pillar),
+          alternateQuotes,
+          parseSummary: `Detected ${company} · ${role} (${pillarAssignments.filter((p) => p.text).length}/6 quotes extracted)`,
         };
       }
 
-      // --- State Mutations ---
+      // =========================================================================
+      // 3. STATE MUTATIONS & MODAL HELPERS
+      // =========================================================================
       function toggleHeart(stageId, slotIdx) {
         const st = state.data[stageId];
         if (!st.slots[slotIdx]) return;
@@ -1337,7 +2050,6 @@
         const prefix = `${slotIdx}:`;
         st.quoteRanks.Green = (st.quoteRanks.Green || []).filter((k) => !k.startsWith(prefix));
         st.quoteRanks.Red = (st.quoteRanks.Red || []).filter((k) => !k.startsWith(prefix));
-        if (state.drawerSlotIdx === slotIdx) state.drawerSlotIdx = null;
         persist();
         render();
         if (removed) {
@@ -1362,6 +2074,9 @@
               stageBucket: existing.stageBucket || "Scale-up",
               comp: existing.comp || "Not listed",
               highlights: Array.from({ length: 6 }, (_, i) => (existing.highlights && existing.highlights[i]) || ""),
+              pillarLabels: QUOTE_PILLARS.map((p) => p.label),
+              alternateQuotes: [],
+              parseSummary: "",
             }
           : {
               url: "",
@@ -1374,6 +2089,9 @@
               stageBucket: "Scale-up",
               comp: "Not listed",
               highlights: ["", "", "", "", "", ""],
+              pillarLabels: QUOTE_PILLARS.map((p) => p.label),
+              alternateQuotes: [],
+              parseSummary: "",
             };
         renderSlotModal();
       }
@@ -1396,6 +2114,21 @@
         state.modalDraft.highlights = Array.from({ length: 6 }, (_, i) => val(`m-q-${i}`));
       }
 
+      function swapQuoteInModal(qIdx) {
+        syncDraftFromModalDom();
+        const d = state.modalDraft;
+        if (!d || !d.alternateQuotes || !d.alternateQuotes.length) {
+          showToast("No extra verbatim quotes left in the candidate pool.");
+          return;
+        }
+        const current = d.highlights[qIdx] || "";
+        const nextAlt = d.alternateQuotes.shift();
+        d.highlights[qIdx] = nextAlt;
+        if (current) d.alternateQuotes.push(current);
+        renderSlotModal();
+        showToast(`Swapped quote #${qIdx + 1} with another verbatim sentence from the JD.`);
+      }
+
       function saveModalToSlot() {
         syncDraftFromModalDom();
         const d = state.modalDraft;
@@ -1403,7 +2136,7 @@
         const company = (d.company || "").trim();
         const role = (d.role || "").trim();
         if (!company && !role) {
-          showToast("Please enter at least a Company or Role title (or paste JD & click Auto-Extract).");
+          showToast("Please enter at least a Company or Role title (or paste JD & click Smart Extract).");
           return;
         }
         const cleanedQuotes = d.highlights.map((q) => q.trim()).filter(Boolean);
@@ -1411,7 +2144,7 @@
           cleanedQuotes.push("Add a key verbatim quote from this job description.");
         }
         const loc = (d.location || "Location TBD").trim();
-        const isBayArea = /san francisco|sf|bay area|mountain view|foster city|redwood city|sunnyvale|palo alto|san jose|oakland|walnut creek|menlo park/i.test(loc);
+        const isBayArea = /san francisco|\bsf\b|bay area|mountain view|foster city|redwood city|sunnyvale|palo alto|san jose|oakland|walnut creek|menlo park|san mateo|santa clara|berkeley/i.test(loc);
 
         state.data[state.route].slots[state.modalSlotIdx] = {
           id: `${state.route.toUpperCase()}-${String(state.modalSlotIdx + 1).padStart(2, "0")}`,
@@ -1450,31 +2183,31 @@
 
         try {
           const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 9000);
+          const timer = setTimeout(() => controller.abort(), 10000);
           const resp = await fetch(`https://r.jina.ai/${cleanUrl}`, { signal: controller.signal });
           clearTimeout(timer);
           if (!resp.ok) throw new Error("Blocked");
           const text = await resp.text();
-          if (text && text.length > 140) {
+          if (text && text.length > 160 && !/captcha|access denied|enable javascript/i.test(text.slice(0, 400))) {
             const parsed = parseJobFromText(text, cleanUrl);
-            state.modalDraft = { ...state.modalDraft, ...parsed, rawText: text.slice(0, 4500), url: cleanUrl };
+            state.modalDraft = { ...state.modalDraft, ...parsed, rawText: text.slice(0, 6000), url: cleanUrl };
             state.modalFetching = false;
             renderSlotModal();
-            showToast("Crawled job details & extracted 6 quotes! Review and save.");
+            showToast(parsed.parseSummary);
             return;
           }
-          throw new Error("Short response");
+          throw new Error("Blocked or gated");
         } catch (err) {
-          const parsed = parseJobFromText(state.modalDraft.rawText || "", cleanUrl);
+          const urlComp = extractCompanyFromUrl(cleanUrl);
           state.modalDraft = {
             ...state.modalDraft,
-            company: state.modalDraft.company || parsed.company,
-            role: state.modalDraft.role || parsed.role,
+            company: state.modalDraft.company || urlComp || "",
             url: cleanUrl,
+            parseSummary: "Direct crawl was blocked by this job site — paste the JD text below and click Smart Extract.",
           };
           state.modalFetching = false;
           renderSlotModal();
-          showToast("That site blocks direct crawling — paste the JD text below and click Auto-Extract.");
+          showToast("Site blocked direct crawl — paste the JD text below and click Smart Extract.");
         }
       }
 
@@ -1558,7 +2291,6 @@
         }
       }
 
-      // Reusable custom-styled select chevron (prevents native arrow hugging the border)
       function selectChevronHtml() {
         return `<span class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-[#6B675E]">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -1567,7 +2299,9 @@
         </span>`;
       }
 
-      // --- Render Top Stage Bar ---
+      // =========================================================================
+      // 4. UI RENDERERS
+      // =========================================================================
       function renderTopNav() {
         const tabs = [
           { id: "hub", label: "Hub", sub: "" },
@@ -1610,7 +2344,6 @@
         else mobileBtn.classList.remove("hidden");
       }
 
-      // --- Render Intro Hub ---
       function renderHub(root) {
         const cards = [
           { cfg: STAGE_CONFIG.stage1, stats: getStageStats("stage1") },
@@ -1620,7 +2353,6 @@
 
         root.innerHTML = `
           <div class="max-w-5xl mx-auto py-10 sm:py-16 space-y-12">
-            <!-- Editorial Hero -->
             <div class="text-center space-y-5 max-w-2xl mx-auto">
               <h1 class="font-display font-bold text-4xl sm:text-[56px] tracking-[-0.035em] text-[#1E1D1A] leading-[1.06]">
                 Navigate ambiguity.<br />
@@ -1631,7 +2363,6 @@
               </p>
             </div>
 
-            <!-- 3 Clean Stage Hub Cards -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
               ${cards
                 .map(({ cfg, stats }) => {
@@ -1684,7 +2415,6 @@
           </div>`;
       }
 
-      // --- Render Slot Cards Grid View ---
       function renderSlotCardsView(stageId, plan) {
         const cfg = STAGE_CONFIG[stageId];
         const st = state.data[stageId];
@@ -1730,7 +2460,6 @@
             : "";
 
         return `
-          <!-- Stage Header Row -->
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <div class="flex items-center gap-2">
@@ -1807,11 +2536,15 @@
                       const matchesPlan = jobMatchesPlan(job, plan);
                       const greenCnt = Object.values(qMap).filter((v) => v === "Green").length;
                       const redCnt = Object.values(qMap).filter((v) => v === "Red").length;
+                      const href = safeUrl(job.url);
+                      const isHighlighted = state.highlightedSlotIdx === slotIdx;
 
                       return `
-                        <article class="bg-[#FAF9F6] rounded-[24px] border border-[#DBD7CD] hover:border-[#BDB8AC] p-5 shadow-soft hover:shadow-card transition flex flex-col justify-between gap-4">
+                        <article
+                          id="job-card-${slotIdx}"
+                          class="bg-[#FAF9F6] rounded-[24px] border ${isHighlighted ? "border-[#7CBDF8] ring-2 ring-[#7CBDF8]" : "border-[#DBD7CD] hover:border-[#BDB8AC]"} p-5 shadow-soft hover:shadow-card transition flex flex-col justify-between gap-4"
+                        >
                           <div class="space-y-3.5">
-                            <!-- Card Top -->
                             <div class="flex items-start justify-between gap-3">
                               <div class="min-w-0 space-y-1.5">
                                 <div class="flex flex-wrap items-center gap-1.5">
@@ -1842,7 +2575,6 @@
                                 </div>
                               </div>
 
-                              <!-- Heart & Delete -->
                               <div class="flex items-center gap-1 shrink-0">
                                 <button
                                   type="button"
@@ -1863,7 +2595,6 @@
                               </div>
                             </div>
 
-                            <!-- Verbatim JD Quotes -->
                             <div class="bg-[#F2EFE8] rounded-2xl p-3 border border-[#E2DED4] space-y-2">
                               <div class="flex items-center justify-between font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-[#7A756B] px-1">
                                 <span>Key JD Quotes</span>
@@ -1875,7 +2606,7 @@
                                   }
                                   ${
                                     highlights.length > 3
-                                      ? `<button type="button" data-action="toggle-expand" data-slot="${slotIdx}" class="font-sans text-[#1E1D1A] hover:underline underline-offset-2 normal-case font-semibold cursor-pointer">
+                                      ? `<button type="button" data-action="toggle-expand" data-slot="${slotIdx}" class="font-sans text-[11px] text-[#1E1D1A] bg-[#FAF9F6] hover:bg-[#B5DCFF] border border-[#DBD7CD] px-2.5 py-0.5 rounded-full normal-case font-semibold cursor-pointer transition">
                                           ${expanded ? "Show less" : `All ${highlights.length}`}
                                         </button>`
                                       : ""
@@ -1930,10 +2661,20 @@
                                   })
                                   .join("")}
                               </div>
+
+                              ${
+                                !expanded && highlights.length > 3
+                                  ? `<button
+                                      type="button"
+                                      data-action="toggle-expand"
+                                      data-slot="${slotIdx}"
+                                      class="w-full pt-1 text-center text-[11px] font-semibold text-[#6B675E] hover:text-[#1E1D1A] cursor-pointer transition"
+                                    >+ Show all ${highlights.length} quotes</button>`
+                                  : ""
+                              }
                             </div>
                           </div>
 
-                          <!-- Card Footer -->
                           <div class="flex items-center justify-between pt-2.5 border-t border-[#EAE6DD] text-xs">
                             <button
                               type="button"
@@ -1941,12 +2682,11 @@
                               data-slot="${slotIdx}"
                               class="text-[#6B675E] hover:text-[#1E1D1A] font-medium cursor-pointer"
                             >Edit / Replace</button>
-                            <button
-                              type="button"
-                              data-action="open-drawer"
-                              data-slot="${slotIdx}"
-                              class="font-semibold text-[#1E1D1A] hover:underline underline-offset-4 cursor-pointer"
-                            >Inspect 6 Quotes &rarr;</button>
+                            ${
+                              href
+                                ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#1E1D1A] hover:underline underline-offset-4">Open Listing ↗</a>`
+                                : `<span></span>`
+                            }
                           </div>
                         </article>`;
                     })
@@ -1956,7 +2696,6 @@
         `;
       }
 
-      // --- Render Green / Red Quote Manager View ---
       function renderQuotesManagerView(stageId, bucket) {
         const cfg = STAGE_CONFIG[stageId];
         const items = collectBucketQuotes(stageId, bucket);
@@ -2030,7 +2769,7 @@
                                 <div class="rounded-2xl p-3 border text-xs space-y-2 ${isGreen ? "bg-[#EAF5EE]/65 border-[#CFE8D7]" : "bg-[#FBECEB]/65 border-[#F1D4D2]"}">
                                   <p class="text-[#1E1D1A] leading-relaxed">“${esc(item.text)}”</p>
                                   <div class="flex items-center justify-between gap-2 text-[11px] text-[#6B675E]">
-                                    <button type="button" data-action="open-drawer" data-slot="${item.slotIdx}" class="font-semibold text-[#1E1D1A] hover:underline truncate cursor-pointer">
+                                    <button type="button" data-action="jump-to-slot" data-slot="${item.slotIdx}" class="font-semibold text-[#1E1D1A] hover:underline truncate cursor-pointer">
                                       ${esc(item.company)} &middot; ${esc(item.role)}
                                     </button>
                                     <div class="flex items-center gap-1 shrink-0">
@@ -2059,7 +2798,7 @@
                             <div class="space-y-1 min-w-0">
                               <p class="text-sm text-[#1E1D1A] leading-relaxed">“${esc(item.text)}”</p>
                               <div class="flex flex-wrap items-center gap-2 text-xs text-[#6B675E]">
-                                <button type="button" data-action="open-drawer" data-slot="${item.slotIdx}" class="font-semibold text-[#1E1D1A] hover:underline cursor-pointer">
+                                <button type="button" data-action="jump-to-slot" data-slot="${item.slotIdx}" class="font-semibold text-[#1E1D1A] hover:underline cursor-pointer">
                                   ${esc(item.company)} — ${esc(item.role)}
                                 </button>
                                 <span class="px-2 py-0.5 rounded-full bg-[#ECEAE3] text-[10px] font-semibold text-[#5C5850]">${esc(item.themeTitle)}</span>
@@ -2081,7 +2820,6 @@
         `;
       }
 
-      // --- Render AI Analysis & Notes Inner Plan Block ---
       function renderNotesPlanInner(stageId) {
         const plan = extractActionPlanFromNotes(stageId);
         return `
@@ -2123,30 +2861,16 @@
           </div>`;
       }
 
-      // --- Render AI Analysis & Notes View ---
       function renderAnalysisAndNotesView(stageId) {
         const cfg = STAGE_CONFIG[stageId];
         const st = state.data[stageId];
         const stats = getStageStats(stageId);
-        const greenItems = collectBucketQuotes(stageId, "Green");
-        const redItems = collectBucketQuotes(stageId, "Red");
-        const unselectedItems = collectUnselectedQuotes(stageId);
-
-        const greenThemes = groupIntoTop6Themes(greenItems);
-        const redThemes = groupIntoTop6Themes(redItems);
-        const unselectedThemes = groupIntoTop6Themes(unselectedItems);
+        const nuance = buildNuancedAnalysis(stageId);
 
         const totalQuotes = stats.greenQuotes + stats.redQuotes + stats.unselectedQuotes;
         const gPct = totalQuotes ? Math.round((stats.greenQuotes / totalQuotes) * 100) : 0;
         const rPct = totalQuotes ? Math.round((stats.redQuotes / totalQuotes) * 100) : 0;
         const uPct = Math.max(0, 100 - gPct - rPct);
-
-        const domainCounts = {};
-        st.slots.forEach((job) => {
-          if (!job) return;
-          domainCounts[job.domain] = (domainCounts[job.domain] || 0) + 1;
-        });
-        const sortedDomains = Object.entries(domainCounts).sort((a, b) => b[1] - a[1]);
 
         const prevCfg = cfg.prevStageId ? STAGE_CONFIG[cfg.prevStageId] : null;
         const prevHasNotes = prevCfg && (state.data[prevCfg.id].notes || "").trim().length > 0;
@@ -2156,10 +2880,10 @@
             <div>
               <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] px-2.5 py-0.5 rounded-full border ${cfg.accentBadge}">${cfg.fullTitle}</span>
               <h1 class="font-display font-bold text-2xl tracking-[-0.025em] text-[#1E1D1A] mt-1">
-                AI Analysis &amp; Direction Notes
+                Nuanced AI Analysis &amp; Notes
               </h1>
               <p class="text-xs sm:text-sm text-[#6B675E] mt-0.5">
-                Synthesis of your Green likes, Red flags, and unselected quotes—paired with your stage notes.
+                Reads the fine print separating similar roles — not broad labels, but exact nuances.
               </p>
             </div>
             ${
@@ -2171,7 +2895,6 @@
             }
           </div>
 
-          <!-- Bento Analytics Bar -->
           <div class="bg-[#FAF9F6] rounded-[26px] border border-[#DBD7CD] p-5 shadow-soft space-y-4">
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div class="rounded-2xl bg-[#B5DCFF] p-4 border border-[#9ECDF8]">
@@ -2192,127 +2915,264 @@
               </div>
             </div>
 
-            <!-- Visual Signal Ratio Bar -->
-            <div class="space-y-1.5">
-              <div class="h-2.5 w-full rounded-full bg-[#E5E1D8] overflow-hidden flex">
-                <div class="bg-[#278A59] h-full" style="width: ${gPct}%"></div>
-                <div class="bg-[#C44942] h-full" style="width: ${rPct}%"></div>
-                <div class="bg-[#C8C3B8] h-full" style="width: ${uPct}%"></div>
+            <div class="h-2.5 w-full rounded-full bg-[#E5E1D8] overflow-hidden flex">
+              <div class="bg-[#278A59] h-full" style="width: ${gPct}%"></div>
+              <div class="bg-[#C44942] h-full" style="width: ${rPct}%"></div>
+              <div class="bg-[#C8C3B8] h-full" style="width: ${uPct}%"></div>
+            </div>
+          </div>
+
+          <div class="bg-[#FAF9F6] rounded-[26px] border border-[#DBD7CD] p-5 sm:p-6 shadow-soft space-y-5">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div class="space-y-1">
+                <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#153552] bg-[#E4F2FF] border border-[#B5DCFF] px-2.5 py-0.5 rounded-full">
+                  ● Nuance Radar
+                </span>
+                <h2 class="font-display font-bold text-lg text-[#1E1D1A] pt-1">
+                  What Actually Separates Similar Roles
+                </h2>
               </div>
               ${
-                sortedDomains.length
-                  ? `<div class="flex flex-wrap items-center gap-1.5 pt-1">
-                      <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-[#7A756B] mr-1">Mix:</span>
-                      ${sortedDomains
-                        .map(
-                          ([dom, cnt]) =>
-                            `<span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full border ${DOMAIN_BADGES[dom] || DOMAIN_BADGES["Other / Custom"]}">${esc(dom)} (${cnt})</span>`
-                        )
+                nuance.greenDistinctive.length || nuance.redDistinctive.length
+                  ? `<div class="flex flex-wrap items-center gap-1.5">
+                      ${nuance.greenDistinctive
+                        .slice(0, 3)
+                        .map((w) => `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#EAF5EE] text-[#183826] border border-[#C2E2CD]">✓ ${esc(w)}</span>`)
+                        .join("")}
+                      ${nuance.redDistinctive
+                        .slice(0, 3)
+                        .map((w) => `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#FBECEB] text-[#4A1D1B] border border-[#ECC5C2]">✕ ${esc(w)}</span>`)
                         .join("")}
                     </div>`
                   : ""
               }
             </div>
+
+            <div class="rounded-2xl bg-[#181715] text-[#FAF9F6] p-4 sm:p-5 flex items-start gap-3">
+              <span class="w-2 h-2 rounded-full bg-[#B5DCFF] mt-2 shrink-0"></span>
+              <p class="text-sm leading-relaxed text-[#F2EFE8]">
+                ${esc(nuance.headlineNuance)}
+              </p>
+            </div>
+
+            ${
+              nuance.splitTopics.length
+                ? `
+                  <div class="space-y-3">
+                    <div class="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7A756B]">
+                      Split Signals &middot; Same Topic, Different Flavor (${nuance.splitTopics.length})
+                    </div>
+                    <div class="grid grid-cols-1 gap-3.5">
+                      ${nuance.splitTopics
+                        .map(
+                          (sp) => `
+                          <div class="rounded-2xl border border-[#DBD7CD] bg-[#F2EFE8]/75 p-4 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                              <h3 class="font-display font-bold text-sm text-[#1E1D1A]">${esc(sp.themeTitle)}</h3>
+                              <span class="font-mono text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-[#FAF9F6] border border-[#DBD7CD] text-[#5C5850]">
+                                ${sp.greenQuotes.length} Green vs. ${sp.redQuotes.length} Red
+                              </span>
+                            </div>
+                            <p class="text-xs text-[#4A4740] leading-relaxed">${esc(sp.summaryLine)}</p>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                              <div class="rounded-xl bg-[#EAF5EE] border border-[#C2E2CD] p-3 space-y-2">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                  <span class="font-mono text-[10px] font-bold uppercase text-[#1F7A4D]">✓ Green Flavor</span>
+                                  ${(sp.greenFlavors.length ? sp.greenFlavors : sp.gUniqueWords)
+                                    .slice(0, 3)
+                                    .map((f) => `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#FAF9F6] text-[#183826] border border-[#BFE0CB]">${esc(f)}</span>`)
+                                    .join("")}
+                                </div>
+                                <p class="text-xs text-[#183826] leading-relaxed">
+                                  “${esc(sp.greenQuotes[0].text)}”
+                                  <span class="block text-[10px] text-[#3A6A52] mt-1 font-semibold">${esc(sp.greenQuotes[0].company)} &middot; ${esc(sp.greenQuotes[0].workMode)}</span>
+                                </p>
+                              </div>
+
+                              <div class="rounded-xl bg-[#FBECEB] border border-[#ECC5C2] p-3 space-y-2">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                  <span class="font-mono text-[10px] font-bold uppercase text-[#B53D36]">✕ Red Flavor</span>
+                                  ${(sp.redFlavors.length ? sp.redFlavors : sp.rUniqueWords)
+                                    .slice(0, 3)
+                                    .map((f) => `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#FAF9F6] text-[#4A1D1B] border border-[#ECC5C2]">${esc(f)}</span>`)
+                                    .join("")}
+                                </div>
+                                <p class="text-xs text-[#4A1D1B] leading-relaxed">
+                                  “${esc(sp.redQuotes[0].text)}”
+                                  <span class="block text-[10px] text-[#8E3530] mt-1 font-semibold">${esc(sp.redQuotes[0].company)} &middot; ${esc(sp.redQuotes[0].workMode)}</span>
+                                </p>
+                              </div>
+                            </div>
+                          </div>`
+                        )
+                        .join("")}
+                    </div>
+                  </div>`
+                : ""
+            }
+
+            ${
+              nuance.axisInsights.length
+                ? `
+                  <div class="space-y-2.5">
+                    <div class="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7A756B]">
+                      Fine-Grained Preference Spectrum
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                      ${nuance.axisInsights
+                        .slice(0, 6)
+                        .map((ai) => {
+                          const leanBadge =
+                            ai.direction === "A"
+                              ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#EAF5EE] text-[#183826] border border-[#C2E2CD]">Prefer: ${esc(ai.axis.sideA.label)}</span>`
+                              : ai.direction === "B"
+                                ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#E4F2FF] text-[#153552] border border-[#B5DCFF]">Prefer: ${esc(ai.axis.sideB.label)}</span>`
+                                : `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#ECEAE3] text-[#4A4740] border border-[#D6D2C7]">Mixed / Context-Dependent</span>`;
+                          return `
+                            <div class="rounded-2xl border border-[#E2DED4] bg-[#F2EFE8]/60 p-3.5 space-y-2">
+                              <div class="flex items-center justify-between gap-2">
+                                <span class="font-display font-bold text-xs text-[#1E1D1A]">${esc(ai.axis.name)}</span>
+                                ${leanBadge}
+                              </div>
+                              <p class="text-xs text-[#5C5850] leading-relaxed">${esc(ai.verdict)}</p>
+                              <div class="flex items-center justify-between text-[10px] font-mono text-[#7A756B] pt-1 border-t border-[#E5E1D8]">
+                                <span>${esc(ai.axis.sideA.label)}: <strong class="text-[#1F7A4D]">${ai.stats.gA}G</strong>/<strong class="text-[#B53D36]">${ai.stats.rA}R</strong></span>
+                                <span>${esc(ai.axis.sideB.label)}: <strong class="text-[#1F7A4D]">${ai.stats.gB}G</strong>/<strong class="text-[#B53D36]">${ai.stats.rB}R</strong></span>
+                              </div>
+                            </div>`;
+                        })
+                        .join("")}
+                    </div>
+                  </div>`
+                : ""
+            }
+
+            ${
+              nuance.mixedJobs.length
+                ? `
+                  <div class="space-y-2.5">
+                    <div class="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7A756B]">
+                      Inside-Role Tradeoffs (${nuance.mixedJobs.length} role${nuance.mixedJobs.length === 1 ? "" : "s"} with both ✓ &amp; ✕)
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                      ${nuance.mixedJobs
+                        .slice(0, 4)
+                        .map(
+                          (mj) => `
+                          <div class="rounded-2xl border border-[#DBD7CD] bg-[#FAF9F6] p-3.5 space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                              <button type="button" data-action="jump-to-slot" data-slot="${mj.slotIdx}" class="font-display font-bold text-xs text-[#1E1D1A] hover:underline truncate cursor-pointer text-left">
+                                ${esc(mj.company)} &middot; ${esc(mj.role)}
+                              </button>
+                              <span class="font-mono text-[10px] text-[#7A756B] shrink-0">${esc(mj.workMode)}</span>
+                            </div>
+                            <div class="text-[11px] text-[#183826] bg-[#EAF5EE] px-2.5 py-1.5 rounded-xl truncate">
+                              <strong>✓</strong> “${esc(mj.green[0].text)}”
+                            </div>
+                            <div class="text-[11px] text-[#4A1D1B] bg-[#FBECEB] px-2.5 py-1.5 rounded-xl truncate">
+                              <strong>✕</strong> “${esc(mj.red[0].text)}”
+                            </div>
+                          </div>`
+                        )
+                        .join("")}
+                    </div>
+                  </div>`
+                : ""
+            }
           </div>
 
-          <!-- 3-Column AI Synthesis: Green vs Red vs Not Selected -->
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-            <div class="bg-[#FAF9F6] rounded-[24px] border border-[#C2E2CD] p-5 space-y-3 shadow-soft">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-[#183826]">✓ What Pulls You In (Green)</span>
-                <span class="font-mono text-xs font-bold text-[#1F7A4D] tabular-nums">${greenItems.length}</span>
-              </div>
-              ${
-                greenThemes.length
-                  ? `
-                    <p class="text-xs text-[#6B675E] leading-relaxed">
-                      Strongest resonance around <strong class="text-[#1E1D1A]">${esc(greenThemes[0].title)}</strong>${greenThemes[1] ? ` and <strong class="text-[#1E1D1A]">${esc(greenThemes[1].title)}</strong>` : ""}.
-                    </p>
-                    <div class="space-y-1.5">
-                      ${greenThemes
-                        .slice(0, 4)
-                        .map(
-                          (t) => `
-                          <div class="flex items-center justify-between text-xs bg-[#EAF5EE] px-3 py-1.5 rounded-xl border border-[#CFE8D7]">
-                            <span class="font-medium text-[#183826] truncate">${esc(t.title)}</span>
-                            <span class="font-mono font-bold text-[#1F7A4D] tabular-nums ml-2">${t.items.length}</span>
+          ${
+            nuance.hiddenGems.length || nuance.quietWatchouts.length
+              ? `
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                  <div class="bg-[#FAF9F6] rounded-[24px] border border-[#C2E2CD] p-5 space-y-3 shadow-soft">
+                    <div class="flex items-center justify-between">
+                      <div>
+                        <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#1F7A4D]">Unselected &middot; Worth a Look</span>
+                        <h3 class="font-display font-bold text-sm text-[#1E1D1A]">Likely Matches You Missed</h3>
+                      </div>
+                      <span class="font-mono text-xs font-bold text-[#1F7A4D] tabular-nums">${nuance.hiddenGems.length}</span>
+                    </div>
+                    ${
+                      nuance.hiddenGems.length
+                        ? `<div class="space-y-2">
+                            ${nuance.hiddenGems
+                              .map(
+                                (g) => `
+                                <div class="rounded-2xl bg-[#EAF5EE]/55 border border-[#CFE8D7] p-3 space-y-2 text-xs">
+                                  <div class="flex items-center justify-between gap-2">
+                                    <span class="font-mono text-[10px] font-semibold text-[#1F7A4D]">Matches: ${esc(g.reason)}</span>
+                                    <div class="flex items-center gap-1 shrink-0">
+                                      <button type="button" data-action="tag-quote" data-slot="${g.slotIdx}" data-qidx="${g.qIdx}" data-tag="Green" class="tactile w-6 h-6 rounded-lg bg-[#FAF9F6] border border-[#C2E2CD] text-[#1F7A4D] hover:bg-[#1F7A4D] hover:text-white font-bold text-[11px] cursor-pointer" title="Confirm Green">✓</button>
+                                      <button type="button" data-action="tag-quote" data-slot="${g.slotIdx}" data-qidx="${g.qIdx}" data-tag="Red" class="tactile w-6 h-6 rounded-lg bg-[#FAF9F6] border border-[#ECC5C2] text-[#B53D36] hover:bg-[#B53D36] hover:text-white font-bold text-[11px] cursor-pointer" title="Actually Red">✕</button>
+                                    </div>
+                                  </div>
+                                  <p class="text-[#1E1D1A] leading-relaxed">“${esc(g.text)}”</p>
+                                  <button type="button" data-action="jump-to-slot" data-slot="${g.slotIdx}" class="text-[11px] font-semibold text-[#5C5850] hover:text-[#1E1D1A] hover:underline cursor-pointer">
+                                    ${esc(g.company)} &middot; ${esc(g.role)}
+                                  </button>
+                                </div>`
+                              )
+                              .join("")}
                           </div>`
-                        )
-                        .join("")}
-                    </div>`
-                  : `<p class="text-xs text-[#8C877C]">Tag quotes Green on your job cards to reveal your top career energizers.</p>`
-              }
-            </div>
+                        : `<p class="text-xs text-[#8C877C]">No strong unselected Green matches detected yet.</p>`
+                    }
+                  </div>
 
-            <div class="bg-[#FAF9F6] rounded-[24px] border border-[#ECC5C2] p-5 space-y-3 shadow-soft">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-[#4A1D1B]">✕ What Pushes You Away (Red)</span>
-                <span class="font-mono text-xs font-bold text-[#B53D36] tabular-nums">${redItems.length}</span>
-              </div>
-              ${
-                redThemes.length
-                  ? `
-                    <p class="text-xs text-[#6B675E] leading-relaxed">
-                      Biggest friction signals cluster in <strong class="text-[#1E1D1A]">${esc(redThemes[0].title)}</strong>${redThemes[1] ? ` and <strong class="text-[#1E1D1A]">${esc(redThemes[1].title)}</strong>` : ""}.
-                    </p>
-                    <div class="space-y-1.5">
-                      ${redThemes
-                        .slice(0, 4)
-                        .map(
-                          (t) => `
-                          <div class="flex items-center justify-between text-xs bg-[#FBECEB] px-3 py-1.5 rounded-xl border border-[#F1D4D2]">
-                            <span class="font-medium text-[#4A1D1B] truncate">${esc(t.title)}</span>
-                            <span class="font-mono font-bold text-[#B53D36] tabular-nums ml-2">${t.items.length}</span>
+                  <div class="bg-[#FAF9F6] rounded-[24px] border border-[#ECC5C2] p-5 space-y-3 shadow-soft">
+                    <div class="flex items-center justify-between">
+                      <div>
+                        <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#B53D36]">Unselected &middot; Fine Print</span>
+                        <h3 class="font-display font-bold text-sm text-[#1E1D1A]">Quiet Watchouts to Double-Check</h3>
+                      </div>
+                      <span class="font-mono text-xs font-bold text-[#B53D36] tabular-nums">${nuance.quietWatchouts.length}</span>
+                    </div>
+                    ${
+                      nuance.quietWatchouts.length
+                        ? `<div class="space-y-2">
+                            ${nuance.quietWatchouts
+                              .map(
+                                (w) => `
+                                <div class="rounded-2xl bg-[#FBECEB]/55 border border-[#F1D4D2] p-3 space-y-2 text-xs">
+                                  <div class="flex items-center justify-between gap-2">
+                                    <span class="font-mono text-[10px] font-semibold text-[#B53D36]">Flagged for: ${esc(w.reason)}</span>
+                                    <div class="flex items-center gap-1 shrink-0">
+                                      <button type="button" data-action="tag-quote" data-slot="${w.slotIdx}" data-qidx="${w.qIdx}" data-tag="Green" class="tactile w-6 h-6 rounded-lg bg-[#FAF9F6] border border-[#C2E2CD] text-[#1F7A4D] hover:bg-[#1F7A4D] hover:text-white font-bold text-[11px] cursor-pointer" title="Actually Green">✓</button>
+                                      <button type="button" data-action="tag-quote" data-slot="${w.slotIdx}" data-qidx="${w.qIdx}" data-tag="Red" class="tactile w-6 h-6 rounded-lg bg-[#FAF9F6] border border-[#ECC5C2] text-[#B53D36] hover:bg-[#B53D36] hover:text-white font-bold text-[11px] cursor-pointer" title="Confirm Red">✕</button>
+                                    </div>
+                                  </div>
+                                  <p class="text-[#1E1D1A] leading-relaxed">“${esc(w.text)}”</p>
+                                  <button type="button" data-action="jump-to-slot" data-slot="${w.slotIdx}" class="text-[11px] font-semibold text-[#5C5850] hover:text-[#1E1D1A] hover:underline cursor-pointer">
+                                    ${esc(w.company)} &middot; ${esc(w.role)}
+                                  </button>
+                                </div>`
+                              )
+                              .join("")}
                           </div>`
-                        )
-                        .join("")}
-                    </div>`
-                  : `<p class="text-xs text-[#8C877C]">Tag quotes Red to surface dealbreakers (e.g., travel, 5-day on-site, wrong scope).</p>`
-              }
-            </div>
+                        : `<p class="text-xs text-[#8C877C]">No subtle unselected Red triggers spotted yet.</p>`
+                    }
+                  </div>
+                </div>`
+              : ""
+          }
 
-            <div class="bg-[#FAF9F6] rounded-[24px] border border-[#DBD7CD] p-5 space-y-3 shadow-soft">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-[#4A4740]">○ Not Selected (Open)</span>
-                <span class="font-mono text-xs font-bold text-[#7A756B] tabular-nums">${unselectedItems.length}</span>
-              </div>
-              ${
-                unselectedThemes.length
-                  ? `
-                    <p class="text-xs text-[#6B675E] leading-relaxed">
-                      Most untagged quotes sit in <strong class="text-[#1E1D1A]">${esc(unselectedThemes[0].title)}</strong> — worth reviewing if you want sharper separation.
-                    </p>
-                    <div class="space-y-1.5">
-                      ${unselectedThemes
-                        .slice(0, 4)
-                        .map(
-                          (t) => `
-                          <div class="flex items-center justify-between text-xs bg-[#F2EFE8] px-3 py-1.5 rounded-xl border border-[#E2DED4]">
-                            <span class="font-medium text-[#4A4740] truncate">${esc(t.title)}</span>
-                            <span class="font-mono font-bold text-[#7A756B] tabular-nums ml-2">${t.items.length}</span>
-                          </div>`
-                        )
-                        .join("")}
-                    </div>`
-                  : `<p class="text-xs text-[#8C877C]">Every quote in this stage has been tagged.</p>`
-              }
-            </div>
-          </div>
-
-          <!-- Notes & Action Plan Workspace -->
           <div class="bg-[#FAF9F6] rounded-[26px] border border-[#DBD7CD] p-5 sm:p-6 shadow-soft space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 class="font-display font-bold text-base text-[#1E1D1A]">${cfg.shortTitle} Direction Notes</h2>
                 <p class="text-xs text-[#6B675E]">
-                  Write, upload, or carry forward notes to shape your action plan and automatically highlight matching cards.
+                  Write, upload, or generate notes from your Nuance Radar to sharpen your next stage.
                 </p>
               </div>
               <div class="flex flex-wrap items-center gap-2">
+                <button type="button" data-action="draft-notes-from-nuance" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#E4F2FF] text-[#1E1D1A] border border-[#B5DCFF] hover:bg-[#D1E9FF] cursor-pointer">
+                  ✦ Auto-Draft from Nuance
+                </button>
                 ${
                   prevCfg
-                    ? `<button type="button" data-action="pull-prev-notes" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#E4F2FF] text-[#1E1D1A] border border-[#B5DCFF] hover:bg-[#D1E9FF] cursor-pointer">
-                        ${prevHasNotes ? `Import ${prevCfg.shortTitle} Notes` : `Generate from ${prevCfg.shortTitle} Tags`}
+                    ? `<button type="button" data-action="pull-prev-notes" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#ECEAE3] text-[#1E1D1A] border border-[#DBD7CD] hover:bg-[#E3DFD7] cursor-pointer">
+                        ${prevHasNotes ? `Import ${prevCfg.shortTitle} Notes` : `Carry ${prevCfg.shortTitle} Nuance`}
                       </button>`
                     : ""
                 }
@@ -2337,7 +3197,6 @@
         `;
       }
 
-      // --- Render Active Stage Workspace (Left Dashboard + Main Canvas) ---
       function renderStageWorkspace(root, stageId) {
         const cfg = STAGE_CONFIG[stageId];
         const stats = getStageStats(stageId);
@@ -2353,7 +3212,6 @@
 
         const sidebarContent = `
           <div class="space-y-5">
-            <!-- Stage Identity -->
             <div class="space-y-1">
               <div class="flex items-center justify-between">
                 <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] px-2.5 py-0.5 rounded-full border ${cfg.accentBadge}">Stage 0${cfg.num}</span>
@@ -2362,7 +3220,6 @@
               <div class="font-display font-bold text-lg tracking-[-0.02em] text-[#1E1D1A] pt-1">${cfg.shortTitle}</div>
             </div>
 
-            <!-- Left Dashboard Navigation -->
             <div class="space-y-1">
               <div class="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#8C877C] px-2 pb-1">Workspace</div>
               ${navItems
@@ -2392,7 +3249,6 @@
                 .join("")}
             </div>
 
-            <!-- Left Dashboard Filters -->
             <div class="pt-4 border-t border-[#EAE6DD] space-y-3">
               <div class="flex items-center justify-between px-1">
                 <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#8C877C]">Filters</span>
@@ -2448,7 +3304,6 @@
               </label>
             </div>
 
-            <!-- Stage Slot Utilities -->
             <div class="pt-4 border-t border-[#EAE6DD] space-y-2">
               ${
                 stageId === "stage1" && stats.filled < 20
@@ -2476,14 +3331,12 @@
 
         root.innerHTML = `
           <div class="flex flex-col lg:flex-row items-start gap-6">
-            <!-- Desktop Sticky Left Dashboard (clipped outer radius so scrollbar stays neatly inside) -->
             <aside class="hidden lg:flex flex-col w-72 shrink-0 sticky top-20 bg-[#FAF9F6] rounded-[26px] border border-[#DBD7CD] shadow-soft max-h-[calc(100vh-6.5rem)] overflow-hidden">
               <div class="flex-1 overflow-y-auto p-5">
                 ${sidebarContent}
               </div>
             </aside>
 
-            <!-- Mobile Slide-Over Left Dashboard -->
             ${
               state.mobileSidebarOpen
                 ? `<div data-backdrop="close-mobile-sidebar" class="fixed inset-0 z-50 lg:hidden bg-[#181715]/50 backdrop-blur-[2px] flex">
@@ -2500,128 +3353,12 @@
                 : ""
             }
 
-            <!-- Main Content Area -->
             <section id="stage-main-content" class="flex-1 min-w-0 w-full space-y-5">
               ${mainHtml}
             </section>
           </div>`;
       }
 
-      // --- Render Slide-Over Full Job Inspector Drawer ---
-      function renderDrawer() {
-        const root = document.getElementById("drawer-root");
-        if (state.route === "hub" || state.drawerSlotIdx === null) {
-          root.innerHTML = "";
-          return;
-        }
-        const st = state.data[state.route];
-        const job = st.slots[state.drawerSlotIdx];
-        if (!job) {
-          root.innerHTML = "";
-          return;
-        }
-        const isSaved = st.savedSlots.includes(state.drawerSlotIdx);
-        const quoteMap = st.quoteTags[state.drawerSlotIdx] || {};
-        const href = safeUrl(job.url);
-
-        root.innerHTML = `
-          <div data-backdrop="close-drawer" class="fixed inset-0 z-50 flex justify-end bg-[#181715]/50 backdrop-blur-[2px]">
-            <aside class="w-full max-w-xl bg-[#FAF9F6] h-full flex flex-col overflow-hidden shadow-2xl border-l border-[#DBD7CD]">
-              <div class="flex items-start justify-between gap-3 px-6 py-5 border-b border-[#EAE6DD] shrink-0">
-                <div class="space-y-1 min-w-0">
-                  <div class="flex flex-wrap items-center gap-1.5">
-                    <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-[#8C877C]">Slot #${state.drawerSlotIdx + 1}</span>
-                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${DOMAIN_BADGES[job.domain] || DOMAIN_BADGES["Other / Custom"]}">${esc(job.domain)}</span>
-                  </div>
-                  <h3 class="font-display font-bold text-xl text-[#1E1D1A] leading-snug">${esc(job.role)}</h3>
-                  <div class="text-sm font-semibold text-[#4A4740]">${esc(job.company)}</div>
-                  <div class="text-xs text-[#6B675E]">${esc(job.location)} &middot; ${esc(job.workMode)} &middot; ${esc(job.stageBucket)} &middot; ${esc(job.comp)}</div>
-                </div>
-                <button type="button" data-action="close-drawer" aria-label="Close drawer" class="w-9 h-9 rounded-full bg-[#ECEAE3] hover:bg-[#E3DFD7] text-[#1E1D1A] inline-flex items-center justify-center shrink-0 cursor-pointer">✕</button>
-              </div>
-
-              <div class="flex-1 overflow-y-auto px-6 py-5 space-y-5">
-                <div class="flex flex-wrap items-center gap-2">
-                  <button
-                    type="button"
-                    data-action="toggle-heart"
-                    data-slot="${state.drawerSlotIdx}"
-                    class="tactile inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold border cursor-pointer ${
-                      isSaved ? "bg-[#FBECEB] border-[#ECC5C2] text-[#4A1D1B]" : "bg-[#FAF9F6] border-[#DBD7CD] text-[#1E1D1A] hover:bg-[#ECEAE3]"
-                    }"
-                  >${heartIcon(isSaved)} ${isSaved ? "Hearted" : "Heart to Save"}</button>
-
-                  <button
-                    type="button"
-                    data-action="open-slot-modal"
-                    data-slot="${state.drawerSlotIdx}"
-                    class="px-3.5 py-2 rounded-full text-xs font-semibold bg-[#ECEAE3] text-[#1E1D1A] hover:bg-[#E3DFD7] cursor-pointer"
-                  >Edit Job</button>
-
-                  ${
-                    href
-                      ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full text-xs font-semibold bg-[#B5DCFF] text-[#1C1B18] hover:bg-[#9FD1FF]">Open Listing ↗</a>`
-                      : ""
-                  }
-                </div>
-
-                <div class="space-y-2.5">
-                  <div class="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7A756B]">6 Verbatim JD Quotes</div>
-                  ${(job.highlights || [])
-                    .map((quote, qIdx) => {
-                      const tag = quoteMap[qIdx];
-                      return `
-                        <div class="p-4 rounded-2xl border space-y-3 transition ${
-                          tag === "Green"
-                            ? "bg-[#EAF5EE] border-[#BFE0CB] text-[#183826]"
-                            : tag === "Red"
-                              ? "bg-[#FBECEB] border-[#ECC5C2] text-[#4A1D1B]"
-                              : "bg-[#F2EFE8] border-[#E2DED4] text-[#1E1D1A]"
-                        }">
-                          <p class="text-sm leading-relaxed">
-                            <span class="font-mono text-xs font-semibold text-[#8C877C] mr-1.5">${qIdx + 1}.</span>“${esc(quote)}”
-                          </p>
-                          <div class="flex items-center gap-2">
-                            <button
-                              type="button"
-                              data-action="tag-quote"
-                              data-slot="${state.drawerSlotIdx}"
-                              data-qidx="${qIdx}"
-                              data-tag="Green"
-                              class="tactile px-3 py-1 rounded-full text-xs font-semibold border cursor-pointer ${
-                                tag === "Green"
-                                  ? "bg-[#1F7A4D] text-white border-[#1F7A4D]"
-                                  : "bg-[#FAF9F6] text-[#1F7A4D] border-[#C2E2CD] hover:bg-[#EAF5EE]"
-                              }"
-                            >✓ Green</button>
-                            <button
-                              type="button"
-                              data-action="tag-quote"
-                              data-slot="${state.drawerSlotIdx}"
-                              data-qidx="${qIdx}"
-                              data-tag="Red"
-                              class="tactile px-3 py-1 rounded-full text-xs font-semibold border cursor-pointer ${
-                                tag === "Red"
-                                  ? "bg-[#B53D36] text-white border-[#B53D36]"
-                                  : "bg-[#FAF9F6] text-[#B53D36] border-[#ECC5C2] hover:bg-[#FBECEB]"
-                              }"
-                            >✕ Red</button>
-                            ${
-                              tag
-                                ? `<button type="button" data-action="tag-quote" data-slot="${state.drawerSlotIdx}" data-qidx="${qIdx}" data-tag="Clear" class="px-2 py-1 text-xs text-[#6B675E] hover:text-[#1E1D1A] cursor-pointer">Clear</button>`
-                                : ""
-                            }
-                          </div>
-                        </div>`;
-                    })
-                    .join("")}
-                </div>
-              </div>
-            </aside>
-          </div>`;
-      }
-
-      // --- Render Add / Edit Slot Modal (Fixed Header + Inset Scrollable Body + Fixed Footer) ---
       function renderSlotModal() {
         const root = document.getElementById("slot-modal-root");
         if (state.route === "hub" || state.modalSlotIdx === null || !state.modalDraft) {
@@ -2630,6 +3367,8 @@
         }
         const cfg = STAGE_CONFIG[state.route];
         const d = state.modalDraft;
+        const pillarLabels = d.pillarLabels || QUOTE_PILLARS.map((p) => p.label);
+        const altCount = (d.alternateQuotes || []).length;
 
         let prevJobsOptions = "";
         if (cfg.prevStageId) {
@@ -2678,7 +3417,6 @@
         root.innerHTML = `
           <div data-backdrop="close-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#181715]/55 backdrop-blur-[2px]">
             <div class="w-full max-w-2xl max-h-[88vh] bg-[#FAF9F6] rounded-[28px] shadow-modal border border-[#DBD7CD] overflow-hidden flex flex-col">
-              <!-- Fixed Rounded Header (scrollbar never touches top corners) -->
               <div class="px-6 py-5 border-b border-[#EAE6DD] flex items-start justify-between gap-3 shrink-0 bg-[#FAF9F6]">
                 <div>
                   <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#6B675E]">${cfg.fullTitle} &middot; Slot #${state.modalSlotIdx + 1}</span>
@@ -2687,11 +3425,9 @@
                 <button type="button" data-action="close-modal" aria-label="Close modal" class="w-9 h-9 rounded-full bg-[#ECEAE3] hover:bg-[#E3DFD7] text-[#1E1D1A] inline-flex items-center justify-center font-semibold shrink-0 cursor-pointer transition">✕</button>
               </div>
 
-              <!-- Inset Scrollable Body -->
               <div class="flex-1 overflow-y-auto px-6 py-5 space-y-5">
                 ${prevJobsOptions}
 
-                <!-- URL Auto-Crawl + Raw JD Auto-Extract -->
                 <div class="space-y-3 rounded-2xl bg-[#F2EFE8] border border-[#E2DED4] p-4">
                   <div class="space-y-1.5">
                     <label class="text-[11px] font-semibold text-[#5C5850] block">Job Link (Optional)</label>
@@ -2707,29 +3443,36 @@
                         type="button"
                         data-action="crawl-url"
                         class="tactile aiapply-dark-btn px-4 py-2.5 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
-                      >${state.modalFetching ? "Crawling..." : "Auto-Crawl Link"}</button>
+                      >${state.modalFetching ? "Crawling..." : "Smart Crawl Link"}</button>
                     </div>
                   </div>
 
                   <div class="space-y-1.5">
                     <div class="flex items-center justify-between gap-2">
-                      <label class="text-[11px] font-semibold text-[#5C5850]">Or Paste Job Description Text</label>
+                      <label class="text-[11px] font-semibold text-[#5C5850]">Or Paste Job Description Text (LinkedIn, Ashby, Lever, Greenhouse)</label>
                       <button
                         type="button"
                         data-action="extract-text"
-                        class="text-xs font-semibold text-[#153552] bg-[#E4F2FF] hover:bg-[#B5DCFF] px-3 py-1 rounded-full transition cursor-pointer"
-                      >✦ Auto-Extract Fields &amp; 6 Quotes</button>
+                        class="tactile text-xs font-semibold text-[#153552] bg-[#B5DCFF] hover:bg-[#9FD1FF] px-3.5 py-1 rounded-full transition cursor-pointer shrink-0"
+                      >✦ Smart Extract</button>
                     </div>
                     <textarea
                       id="m-raw"
                       rows="3"
-                      placeholder="Paste full job posting text here, then click Auto-Extract..."
+                      placeholder="Paste full job posting text here — we strip boilerplate, detect company/role/comp, and select 6 holistic verbatim quotes..."
                       class="w-full px-3.5 py-2.5 rounded-xl border border-[#D6D2C7] bg-[#FAF9F6] text-xs text-[#1E1D1A] placeholder:text-[#8C877C] focus:outline-none focus:border-[#1E1D1A]"
                     >${esc(d.rawText)}</textarea>
                   </div>
+
+                  ${
+                    d.parseSummary
+                      ? `<div class="rounded-xl bg-[#E4F2FF] border border-[#B5DCFF] px-3 py-2 text-[11px] font-medium text-[#153552]">
+                          ● ${esc(d.parseSummary)}
+                        </div>`
+                      : ""
+                  }
                 </div>
 
-                <!-- Structured Card Fields -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <label class="space-y-1">
                     <span class="text-[11px] font-semibold text-[#6B675E]">Company</span>
@@ -2784,23 +3527,38 @@
                   </div>
                 </div>
 
-                <!-- 6 Key Verbatim Quotes -->
-                <div class="space-y-2">
-                  <div class="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7A756B]">6 Key Verbatim JD Quotes</div>
-                  <div class="space-y-2">
+                <div class="space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7A756B]">6 Holistic Verbatim JD Quotes</span>
+                    ${
+                      altCount > 0
+                        ? `<span class="font-mono text-[10px] text-[#355A7A]">${altCount} extra JD sentences ready to swap</span>`
+                        : ""
+                    }
+                  </div>
+                  <div class="space-y-2.5">
                     ${Array.from({ length: 6 }, (_, i) => `
-                      <input
-                        id="m-q-${i}"
-                        type="text"
-                        value="${esc(d.highlights[i] || "")}"
-                        placeholder="Key quote #${i + 1}..."
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-[#D6D2C7] bg-[#FAF9F6] text-xs text-[#1E1D1A] placeholder:text-[#8C877C] focus:outline-none focus:border-[#1E1D1A]"
-                      />`).join("")}
+                      <div class="space-y-1">
+                        <div class="flex items-center justify-between px-1">
+                          <span class="font-mono text-[10px] font-medium text-[#7A756B]">0${i + 1} &middot; ${esc(pillarLabels[i] || "Key Quote")}</span>
+                          ${
+                            altCount > 0
+                              ? `<button type="button" data-action="swap-quote" data-qidx="${i}" class="text-[10px] font-semibold text-[#153552] hover:underline cursor-pointer">Swap ↻</button>`
+                              : ""
+                          }
+                        </div>
+                        <input
+                          id="m-q-${i}"
+                          type="text"
+                          value="${esc(d.highlights[i] || "")}"
+                          placeholder="Key quote #${i + 1} (${esc(pillarLabels[i] || "")})..."
+                          class="w-full px-3.5 py-2.5 rounded-xl border border-[#D6D2C7] bg-[#FAF9F6] text-xs text-[#1E1D1A] placeholder:text-[#8C877C] focus:outline-none focus:border-[#1E1D1A]"
+                        />
+                      </div>`).join("")}
                   </div>
                 </div>
               </div>
 
-              <!-- Fixed Rounded Footer (scrollbar never touches bottom corners) -->
               <div class="px-6 py-4 border-t border-[#EAE6DD] bg-[#F2EFE8] flex items-center justify-end gap-2.5 shrink-0">
                 <button type="button" data-action="close-modal" class="px-4 py-2 rounded-full text-xs font-semibold bg-[#FAF9F6] border border-[#D6D2C7] text-[#4A4740] hover:bg-white cursor-pointer">Cancel</button>
                 <button type="button" data-action="save-slot" class="tactile aiapply-sky-btn px-5 py-2 rounded-full text-xs font-semibold cursor-pointer">Save to Slot #${state.modalSlotIdx + 1}</button>
@@ -2809,7 +3567,6 @@
           </div>`;
       }
 
-      // --- Render Confirmation Dialog ---
       function renderConfirmModal() {
         const root = document.getElementById("confirm-modal-root");
         const dlg = state.confirmDialog;
@@ -2847,7 +3604,6 @@
           </div>`;
       }
 
-      // --- Master Render ---
       function render() {
         renderTopNav();
         const root = document.getElementById("app-root");
@@ -2856,12 +3612,13 @@
         } else {
           renderStageWorkspace(root, state.route);
         }
-        renderDrawer();
         renderSlotModal();
         renderConfirmModal();
       }
 
-      // --- Click Delegation ---
+      // =========================================================================
+      // 5. EVENT DELEGATION
+      // =========================================================================
       document.addEventListener("click", async (e) => {
         const backdrop = e.target && e.target.dataset ? e.target.dataset.backdrop : null;
         if (backdrop) {
@@ -2875,11 +3632,6 @@
             state.modalDraft = null;
             state.modalFetching = false;
             renderSlotModal();
-            return;
-          }
-          if (backdrop === "close-drawer") {
-            state.drawerSlotIdx = null;
-            renderDrawer();
             return;
           }
           if (backdrop === "close-mobile-sidebar") {
@@ -2896,7 +3648,6 @@
         if (action === "go-route") {
           state.route = btn.dataset.route;
           state.subView = "jobs";
-          state.drawerSlotIdx = null;
           state.modalSlotIdx = null;
           state.modalDraft = null;
           state.mobileSidebarOpen = false;
@@ -2923,15 +3674,29 @@
           const k = `${state.route}:${btn.dataset.slot}`;
           state.expandedSlots[k] = !state.expandedSlots[k];
           render();
-        } else if (action === "open-drawer") {
-          state.drawerSlotIdx = Number(btn.dataset.slot);
-          renderDrawer();
-        } else if (action === "close-drawer") {
-          state.drawerSlotIdx = null;
-          renderDrawer();
+        } else if (action === "jump-to-slot") {
+          const slotIdx = Number(btn.dataset.slot);
+          state.subView = "jobs";
+          state.search = "";
+          state.domainFilter = "All";
+          state.stageBucketFilter = "All";
+          state.workModeFilter = "All";
+          state.bayAreaOnly = false;
+          state.expandedSlots[`${state.route}:${slotIdx}`] = true;
+          state.highlightedSlotIdx = slotIdx;
+          render();
+          requestAnimationFrame(() => {
+            const card = document.getElementById(`job-card-${slotIdx}`);
+            if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+          });
+          setTimeout(() => {
+            if (state.highlightedSlotIdx === slotIdx) {
+              state.highlightedSlotIdx = null;
+              const card = document.getElementById(`job-card-${slotIdx}`);
+              if (card) card.classList.remove("ring-2", "ring-[#7CBDF8]");
+            }
+          }, 2200);
         } else if (action === "open-slot-modal") {
-          state.drawerSlotIdx = null;
-          renderDrawer();
           openSlotModal(Number(btn.dataset.slot));
         } else if (action === "open-first-empty") {
           const st = state.data[state.route];
@@ -2955,7 +3720,9 @@
           const parsed = parseJobFromText(raw, state.modalDraft.url);
           state.modalDraft = { ...state.modalDraft, ...parsed, rawText: raw };
           renderSlotModal();
-          showToast("Extracted role info & 6 holistic JD quotes!");
+          showToast(parsed.parseSummary);
+        } else if (action === "swap-quote") {
+          swapQuoteInModal(Number(btn.dataset.qidx));
         } else if (action === "apply-pull-prev") {
           const cfg = STAGE_CONFIG[state.route];
           const sel = document.getElementById("m-pull-prev");
@@ -2973,6 +3740,9 @@
             stageBucket: prevJob.stageBucket || "Scale-up",
             comp: prevJob.comp || "Not listed",
             highlights: Array.from({ length: 6 }, (_, i) => (prevJob.highlights && prevJob.highlights[i]) || ""),
+            pillarLabels: QUOTE_PILLARS.map((p) => p.label),
+            alternateQuotes: [],
+            parseSummary: `Loaded "${prevJob.company} — ${prevJob.role}" from ${STAGE_CONFIG[cfg.prevStageId].shortTitle}.`,
           };
           renderSlotModal();
           showToast(`Loaded "${prevJob.company}" — click Save to add it to Slot #${state.modalSlotIdx + 1}.`);
@@ -3041,19 +3811,39 @@
               ? `Restored ${restored} missing starter job card${restored === 1 ? "" : "s"}!`
               : "All 20 starter jobs are already loaded."
           );
+        } else if (action === "draft-notes-from-nuance") {
+          const nu = buildNuancedAnalysis(state.route);
+          const lines = [];
+          if (nu.splitTopics.length) {
+            nu.splitTopics.forEach((sp) => lines.push(sp.summaryLine));
+          } else if (nu.axisInsights.length) {
+            nu.axisInsights.slice(0, 3).forEach((ai) => lines.push(`${ai.axis.name}: ${ai.verdict}`));
+          }
+          if (nu.greenDistinctive.length) lines.push(`Focus on: ${nu.greenDistinctive.slice(0, 4).join(", ")}.`);
+          if (nu.redDistinctive.length) lines.push(`Avoid: ${nu.redDistinctive.slice(0, 4).join(", ")}.`);
+          if (!lines.length) {
+            showToast("Tag a few ✓ Green and ✕ Red quotes first so we can draft nuance notes.");
+            return;
+          }
+          state.data[state.route].notes = lines.join("\n");
+          persist();
+          render();
+          showToast("Drafted direction notes directly from your Nuance Radar!");
         } else if (action === "pull-prev-notes") {
           const cfg = STAGE_CONFIG[state.route];
           if (!cfg.prevStageId) return;
           const prevId = cfg.prevStageId;
           const prevNotes = (state.data[prevId].notes || "").trim();
-          const prevPlan = extractActionPlanFromNotes(prevId);
           let imported = prevNotes;
           if (!imported) {
-            const gTop = prevPlan.greenThemes.slice(0, 2).map((t) => t.title).join(" & ");
-            const rTop = prevPlan.redThemes.slice(0, 2).map((t) => t.title).join(" & ");
-            imported = `Carried from ${STAGE_CONFIG[prevId].shortTitle}: ${
-              gTop ? `Focus on ${gTop}. ` : ""
-            }${rTop ? `Avoid ${rTop}.` : "Prioritize roles aligned with our hearted shortlist."}`;
+            const nu = buildNuancedAnalysis(prevId);
+            const parts = [];
+            if (nu.splitTopics.length) parts.push(nu.splitTopics[0].summaryLine);
+            if (nu.greenDistinctive.length) parts.push(`Focus on ${nu.greenDistinctive.slice(0, 3).join(", ")}.`);
+            if (nu.redDistinctive.length) parts.push(`Avoid ${nu.redDistinctive.slice(0, 3).join(", ")}.`);
+            imported = parts.length
+              ? `Carried from ${STAGE_CONFIG[prevId].shortTitle}: ${parts.join(" ")}`
+              : `Carried from ${STAGE_CONFIG[prevId].shortTitle}: Prioritize roles aligned with our hearted shortlist.`;
           }
           state.data[state.route].notes = imported;
           persist();
@@ -3062,7 +3852,6 @@
         }
       });
 
-      // --- Focus-Safe Input & Change Delegation ---
       document.addEventListener("input", (e) => {
         if (e.target.id === "sidebar-search") {
           state.search = e.target.value;
@@ -3112,10 +3901,8 @@
         }
       });
 
-      // Top Header Static Buttons
       document.getElementById("btn-go-hub").addEventListener("click", () => {
         state.route = "hub";
-        state.drawerSlotIdx = null;
         state.modalSlotIdx = null;
         state.modalDraft = null;
         state.mobileSidebarOpen = false;
@@ -3129,7 +3916,6 @@
       document.getElementById("btn-share").addEventListener("click", shareFunnelLink);
       document.getElementById("btn-export").addEventListener("click", exportStageCsv);
 
-      // Escape Key Support to Exit Any Modal, Drawer, or Confirmation Dialog
       document.addEventListener("keydown", (e) => {
         if (e.key !== "Escape") return;
         if (state.confirmDialog) {
@@ -3140,16 +3926,12 @@
           state.modalDraft = null;
           state.modalFetching = false;
           renderSlotModal();
-        } else if (state.drawerSlotIdx !== null) {
-          state.drawerSlotIdx = null;
-          renderDrawer();
         } else if (state.mobileSidebarOpen) {
           state.mobileSidebarOpen = false;
           render();
         }
       });
 
-      // Initial Boot
       window.addEventListener("DOMContentLoaded", render);
       if (document.readyState !== "loading") {
         render();
